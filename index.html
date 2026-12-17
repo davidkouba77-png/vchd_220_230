@@ -4837,32 +4837,48 @@
       });
 
       const userInp = document.getElementById("current-user-input");
-      userInp.value = state.currentUser;
-      document.getElementById("cl-technik").value = state.currentUser;
-      document.getElementById("cal-task-author").value = state.currentUser;
+      if (userInp) {
+        userInp.value = state.currentUser;
+      }
+      const clTechInit = document.getElementById("cl-technik");
+      if (clTechInit) {
+        clTechInit.value = state.currentUser;
+      }
+      const calAuthInit = document.getElementById("cal-task-author");
+      if (calAuthInit) {
+        calAuthInit.value = state.currentUser;
+      }
 
-      userInp.addEventListener("input", (e) => {
-        state.currentUser = e.target.value.trim();
-        localStorage.setItem("friga230_technik_name", state.currentUser);
-        const clTech = document.getElementById("cl-technik");
-        if (clTech && !clTech.value) clTech.value = state.currentUser;
-        const calAuth = document.getElementById("cal-task-author");
-        if (calAuth && !calAuth.value) calAuth.value = state.currentUser;
-        updateCompletionUi();
-      });
+      if (userInp) {
+        userInp.addEventListener("input", (e) => {
+          state.currentUser = e.target.value.trim();
+          localStorage.setItem("friga230_technik_name", state.currentUser);
+          const clTech = document.getElementById("cl-technik");
+          if (clTech && !clTech.value) clTech.value = state.currentUser;
+          const calAuth = document.getElementById("cal-task-author");
+          if (calAuth && !calAuth.value) calAuth.value = state.currentUser;
+          updateCompletionUi();
+        });
+      }
 
-      document.getElementById("btn-admin-auth").addEventListener("click", () => {
-        if (isAdminLoggedIn()) {
-          state.adminSession = null;
-          sessionStorage.removeItem("friga230_admin_session");
-          updateAdminUiBadge();
-          showToast("Správce byl odhlášen.", "info");
-        } else {
-          openAdminLoginModal();
-        }
-      });
+      const btnAdminAuth = document.getElementById("btn-admin-auth");
+      if (btnAdminAuth) {
+        btnAdminAuth.addEventListener("click", () => {
+          if (isAdminLoggedIn()) {
+            state.adminSession = null;
+            sessionStorage.removeItem("friga230_admin_session");
+            updateAdminUiBadge();
+            showToast("Správce byl odhlášen.", "info");
+          } else {
+            openAdminLoginModal();
+          }
+        });
+      }
 
-      document.getElementById("close-modal-admin-login").addEventListener("click", closeAdminLoginModal);
+      const closeAdminModalBtn = document.getElementById("close-modal-admin-login");
+      if (closeAdminModalBtn) {
+        closeAdminModalBtn.addEventListener("click", closeAdminLoginModal);
+      }
       document.getElementById("cancel-modal-admin-login").addEventListener("click", closeAdminLoginModal);
 
       document.getElementById("form-admin-login").addEventListener("submit", (e) => {
