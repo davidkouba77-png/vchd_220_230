@@ -2455,6 +2455,33 @@
       return Boolean(state.authUser && state.authUser.uid);
     }
 
+    async function loadCurrentUserProfile(user) {
+      state.userRole = "user";
+      if (!user || !user.uid || !db) return;
+      try {
+        const profileSnap = await getDoc(doc(db, "userProfiles", user.uid));
+        if (profileSnap.exists()) {
+          const pData = profileSnap.data() || {};
+          if (pData.role) state.userRole = String(pData.role);
+          if (pData.displayName && !state.currentUser) {
+            state.currentUser = String(pData.displayName);
+            localStorage.setItem("friga230_technik_name", state.currentUser);
+            const uInp = document.getElementById("current-user-input");
+            if (uInp) uInp.value = state.currentUser;
+          }
+          if (Array.isArray(pData.centers) && pData.centers.length > 0) {
+            const normalizedCenters = pData.centers.map((c) => (c === "FRIGA_230" ? "STREDISKO_230" : c));
+            if (!normalizedCenters.includes(state.activeCenter) && CENTERS[normalizedCenters[0]]) {
+              state.activeCenter = normalizedCenters[0];
+              localStorage.setItem("friga230_active_center", state.activeCenter);
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("Profil uživatele ve Firestore nebyl načten:", err);
+      }
+    }
+
     function requireAdminAction(actionDescription, callback) {
       if (isAuthenticatedAdmin()) {
         callback();
@@ -2945,31 +2972,6 @@
       renderAll();
       subscribeActiveCenterCloud();
       showToast(`Přepnuto na: ${getCurrentCenterConfig().title}`, "info");
-    }
-
-    async function initFirebaseAndListeners() {
-      updateCenterHeaderUi();
-      loadLocalState(false);
-      state.ready = true;
-      updateAdminUiBadge();
-      renderUserAccountsModal();
-      renderAll();
-
-      try {
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        db = getFirestore(app);
-
-        setSyncStatus("syncing", "Přihlašování...");
-        await signInAnonymously(auth);
-        state.cloudOnline = true;
-        subscribeActiveCenterCloud();
-      } catch (err) {
-        console.error("Chyba inicializace Firebase:", err);
-        state.cloudOnline = false;
-        setSyncStatus("local", "Uloženo v prohlížeči");
-        triggerInitialReminderNotification();
-      }
     }
 
     function computeFormCompletion() {
@@ -5355,11 +5357,12 @@
         }
       });
 
-      onAuthStateChanged(auth, (user) => {
+      onAuthStateChanged(auth, async (user) => {
         state.authUser = user || null;
         if (user) {
           state.cloudOnline = true;
           showAppShell(user);
+          await loadCurrentUserProfile(user);
           updateCenterHeaderUi();
           loadLocalState(false);
           state.ready = true;
@@ -5367,6 +5370,7 @@
           renderAll();
           subscribeActiveCenterCloud();
         } else {
+          state.userRole = "user";
           state.cloudOnline = false;
           if (typeof unsubscribeSnapshot === "function") {
             unsubscribeSnapshot();
