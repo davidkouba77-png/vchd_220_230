@@ -4837,61 +4837,55 @@
       });
 
       const userInp = document.getElementById("current-user-input");
-      if (userInp) {
-        userInp.value = state.currentUser;
-      }
-      const clTechInit = document.getElementById("cl-technik");
-      if (clTechInit) {
-        clTechInit.value = state.currentUser;
-      }
-      const calAuthInit = document.getElementById("cal-task-author");
-      if (calAuthInit) {
-        calAuthInit.value = state.currentUser;
-      }
+      userInp.value = state.currentUser;
+      document.getElementById("cl-technik").value = state.currentUser;
+      document.getElementById("cal-task-author").value = state.currentUser;
 
-      if (userInp) {
-        userInp.addEventListener("input", (e) => {
-          state.currentUser = e.target.value.trim();
-          localStorage.setItem("friga230_technik_name", state.currentUser);
-          const clTech = document.getElementById("cl-technik");
-          if (clTech && !clTech.value) clTech.value = state.currentUser;
-          const calAuth = document.getElementById("cal-task-author");
-          if (calAuth && !calAuth.value) calAuth.value = state.currentUser;
-          updateCompletionUi();
-        });
-      }
+      userInp.addEventListener("input", (e) => {
+        state.currentUser = e.target.value.trim();
+        localStorage.setItem("friga230_technik_name", state.currentUser);
+        const clTech = document.getElementById("cl-technik");
+        if (clTech && !clTech.value) clTech.value = state.currentUser;
+        const calAuth = document.getElementById("cal-task-author");
+        if (calAuth && !calAuth.value) calAuth.value = state.currentUser;
+        updateCompletionUi();
+      });
 
-      const btnAdminAuth = document.getElementById("btn-admin-auth");
-      if (btnAdminAuth) {
-        btnAdminAuth.addEventListener("click", () => {
-          if (isAdminLoggedIn()) {
-            state.adminSession = null;
-            sessionStorage.removeItem("friga230_admin_session");
-            updateAdminUiBadge();
-            showToast("Správce byl odhlášen.", "info");
-          } else {
-            openAdminLoginModal();
-          }
-        });
-      }
+      const bindSafe = (id, eventName, handler) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(eventName, handler);
+      };
 
-      const closeAdminModalBtn = document.getElementById("close-modal-admin-login");
-      if (closeAdminModalBtn) {
-        closeAdminModalBtn.addEventListener("click", closeAdminLoginModal);
-      }
-      document.getElementById("cancel-modal-admin-login").addEventListener("click", closeAdminLoginModal);
+      bindSafe("btn-admin-auth", "click", () => {
+        if (typeof isAdminLoggedIn === "function" && isAdminLoggedIn()) {
+          state.adminSession = null;
+          sessionStorage.removeItem("friga230_admin_session");
+          if (typeof updateAdminUiBadge === "function") updateAdminUiBadge();
+          showToast("Správce byl odhlášen.", "info");
+        } else if (typeof openAdminLoginModal === "function") {
+          openAdminLoginModal();
+        }
+      });
 
-      document.getElementById("form-admin-login").addEventListener("submit", (e) => {
+      bindSafe("close-modal-admin-login", "click", () => {
+        if (typeof closeAdminLoginModal === "function") closeAdminLoginModal();
+      });
+      bindSafe("cancel-modal-admin-login", "click", () => {
+        if (typeof closeAdminLoginModal === "function") closeAdminLoginModal();
+      });
+
+      bindSafe("form-admin-login", "submit", (e) => {
         e.preventDefault();
-        const u = document.getElementById("admin-username-input").value.trim();
-        const p = document.getElementById("admin-password-input").value.trim();
+        const u = (document.getElementById("admin-username-input")?.value || "").trim();
+        const p = (document.getElementById("admin-password-input")?.value || "").trim();
+        const creds = typeof ADMIN_CREDENTIALS !== "undefined" ? ADMIN_CREDENTIALS : null;
 
-        if (u.toLowerCase() === ADMIN_CREDENTIALS.username.toLowerCase() && p === ADMIN_CREDENTIALS.passwordHash) {
-          state.adminSession = { name: ADMIN_CREDENTIALS.username, loggedInAt: Date.now() };
+        if (creds && u.toLowerCase() === String(creds.username || "").toLowerCase() && p === String(creds.passwordHash || "")) {
+          state.adminSession = { name: creds.username, loggedInAt: Date.now() };
           sessionStorage.setItem("friga230_admin_session", JSON.stringify(state.adminSession));
-          updateAdminUiBadge();
+          if (typeof updateAdminUiBadge === "function") updateAdminUiBadge();
           const cb = state.pendingAdminCallback;
-          closeAdminLoginModal();
+          if (typeof closeAdminLoginModal === "function") closeAdminLoginModal();
           showToast("Přihlášení správce proběhlo úspěšně.", "success");
           if (typeof cb === "function") cb();
         } else {
