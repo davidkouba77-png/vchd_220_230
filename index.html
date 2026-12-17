@@ -1,4 +1,2822 @@
-state.tankovani = state.activeCenter === "STREDISKO_220" ? [] : (Array.isArray(parsed.tankovani) ? parsed.tankovani : []);
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VCHD CARGO" />
+  <link id="vchd-favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22108%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22484%22%20height%3D%22484%22%20rx%3D%2296%22%20fill%3D%22none%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%2210%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22230%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2C%20Inter%2C%20sans-serif%22%20font-style%3D%22italic%22%20font-weight%3D%22900%22%20font-size%3D%22152%22%20fill%3D%22%23dc2626%22%20letter-spacing%3D%22-4%22%3EVCHD%3C/text%3E%3Crect%20x%3D%2264%22%20y%3D%22266%22%20width%3D%22384%22%20height%3D%2274%22%20rx%3D%2214%22%20fill%3D%22%230f172a%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22317%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2246%22%20fill%3D%22%23ffffff%22%20letter-spacing%3D%228%22%3ECARGO%3C/text%3E%3Ctext%20x%3D%22256%22%20y%3D%22416%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2238%22%20fill%3D%22%23475569%22%20letter-spacing%3D%223%22%3E230%20/%20220%3C/text%3E%3C/svg%3E" />
+  <link id="vchd-apple-icon-link" rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22108%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22484%20height%3D%22484%22%20rx%3D%2296%22%20fill%3D%22none%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%2210%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22230%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2C%20Inter%2C%20sans-serif%22%20font-style%3D%22italic%22%20font-weight%3D%22900%22%20font-size%3D%22152%22%20fill%3D%22%23dc2626%22%20letter-spacing%3D%22-4%22%3EVCHD%3C/text%3E%3Crect%20x%3D%2264%22%20y%3D%22266%22%20width%3D%22384%22%20height%3D%2274%20rx%3D%2214%22%20fill%3D%22%230f172a%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22317%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2246%22%20fill%3D%22%23ffffff%22%20letter-spacing%3D%228%22%3ECARGO%3C/text%3E%3Ctext%20x%3D%22256%22%20y%3D%22416%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2238%22%20fill%3D%22%23475569%22%20letter-spacing%3D%223%22%3E230%20/%20220%3C/text%3E%3C/svg%3E" />
+  <link id="pwa-manifest-link" rel="manifest" />
+  <title>Středisko 230 / Středisko 220 – Evidence, STK, Kalendář a Checklisty</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    body.center-220-bg {
+      background-color: #e2e8f0;
+      background-image:
+        linear-gradient(180deg, rgba(241, 245, 249, 0.84) 0%, rgba(226, 232, 240, 0.90) 100%),
+        url("./Scania-2.1-WB-1-750x400.jpg");
+      background-size: cover, 100% auto;
+      background-position: center top, center bottom;
+      background-repeat: no-repeat, no-repeat;
+      background-attachment: fixed, fixed;
+      image-rendering: -webkit-optimize-contrast;
+    }
+    body.center-220-bg .bg-white {
+      background-color: rgba(255, 255, 255, 0.93) !important;
+      backdrop-filter: blur(4px);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      html, body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        background-image: none !important;
+      }
+      body > *:not(#print-checklist-sheet) {
+        display: none !important;
+      }
+      #print-checklist-sheet {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        overflow: visible !important;
+      }
+      #print-checklist-sheet table {
+        page-break-inside: auto;
+      }
+      #print-checklist-sheet tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Bezpečná přihlašovací obrazovka přes Firebase Authentication -->
+  <div id="auth-gate-screen" class="min-h-screen flex items-center justify-center p-4 bg-slate-900">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5">
+    <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 mb-1">
+            VCHD CARGO · Středisko 230 / 220
+          </span>
+          <h1 class="text-xl font-extrabold text-slate-900">Přihlášení do evidence</h1>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Přihlaste se e-mailem k Vašemu účtu.
+          </p>
+        </div>
+      </div>
+
+      <form id="form-firebase-login" class="space-y-4">
+        <div>
+          <label for="auth-email-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            E-mail účtu *
+          </label>
+          <input
+            id="auth-email-input"
+            type="email"
+            autocomplete="username"
+            required
+            placeholder="uzivatel@domena.cz"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div>
+          <label for="auth-password-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Heslo *
+          </label>
+          <input
+            id="auth-password-input"
+            type="password"
+            autocomplete="current-password"
+            required
+            placeholder="Zadejte heslo..."
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div id="auth-login-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-semibold text-rose-700"></div>
+
+        <button
+          id="btn-firebase-login-submit"
+          type="submit"
+          class="w-full px-4 py-3 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer"
+        >
+          Přihlásit se
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hlavní aplikace (zobrazí se až po ověření přes Firebase Auth) -->
+  <div id="app-shell" class="hidden min-h-screen flex-col">
+
+    <!-- Horní navigační lišta -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <!-- Název + rozklikávací přepínač střediska na ikoně + logo VCHD CARGO -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative" id="center-dropdown-wrapper">
+              <button
+                id="btn-center-switcher"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow transition cursor-pointer"
+                title="Kliknutím přepnete středisko (Středisko 230 / Středisko 220)"
+              >
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-white text-[#dc2626] font-black italic text-[9px] leading-none tracking-tighter">VCHD</span>
+                <span id="center-badge-code" class="tracking-wide">230</span>
+                <svg class="w-4 h-4 text-blue-100" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              <div
+                id="center-dropdown-menu"
+                role="menu"
+                class="hidden absolute left-0 mt-2 w-72 rounded-2xl bg-white text-slate-900 shadow-2xl border border-slate-200 py-2 z-50"
+              >
+                <div class="px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  Přepnutí střediska
+                </div>
+                <button
+                  type="button"
+                  role="menuitem"
+                  data-select-center="STREDISKO_230"
+                  class="center-menu-item w-full px-3.5 py-2.5 text-left hover:bg-slate-100 flex items-center justify-between gap-2 cursor-pointer"
+                >
+                  <div>
+                    <div class="text-sm font-bold text-slate-900">Středisko 230</div>
+                    <div class="text-xs text-slate-500">Chladírenské návěsy, tankování a STK</div>
+                  </div>
+                  <span id="check-center-STREDISKO_230" class="text-xs font-bold text-blue-600">Aktivní</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  data-select-center="STREDISKO_220"
+                  class="center-menu-item w-full px-3.5 py-2.5 text-left hover:bg-slate-100 flex items-center justify-between gap-2 cursor-pointer"
+                >
+                  <div>
+                    <div class="text-sm font-bold text-slate-900">Středisko 220</div>
+                    <div class="text-xs text-slate-500">220-Doprava WB Kladno · Soupravy wekslů</div>
+                  </div>
+                  <span id="check-center-STREDISKO_220" class="hidden text-xs font-bold text-blue-600">Aktivní</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Logo VCHD CARGO v horní liště -->
+            <div class="inline-flex items-center bg-white rounded-xl px-2.5 py-1 shadow-sm border border-slate-700" title="VCHD CARGO">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 42" class="h-7 w-auto" role="img" aria-label="VCHD CARGO logo">
+                <text x="4" y="23" font-family="Arial Black, Inter, sans-serif" font-style="italic" font-weight="900" font-size="23" fill="#dc2626" letter-spacing="-0.5">VCHD</text>
+                <line x1="2" y1="15" x2="108" y2="15" stroke="#ffffff" stroke-width="1.6" />
+                <rect x="4" y="27" width="12" height="9" fill="#1e3a8a" />
+                <text x="20" y="36" font-family="Arial Black, Inter, sans-serif" font-style="italic" font-weight="900" font-size="12" fill="#1e3a8a" letter-spacing="2.2">CARGO</text>
+                <rect x="92" y="27" width="12" height="9" fill="#1e3a8a" />
+              </svg>
+            </div>
+
+            <div>
+              <h1 id="app-header-title" class="text-lg sm:text-xl font-bold tracking-tight">
+                Středisko 230 – Evidence a hlídání STK
+              </h1>
+              <p id="app-header-subtitle" class="text-[11px] text-slate-400">
+                Kliknutím na odznak 230 přepnete na Středisko 220
+              </p>
+            </div>
+          </div>
+
+          <!-- Pravý panel: Technik, uživatelé, přihlášený účet / odhlášení, stav synchronizace, akce -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <div class="flex items-center bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5">
+              <label for="current-user-input" class="text-xs text-slate-400 mr-2 whitespace-nowrap">
+                Technik / uživatel:
+              </label>
+              <input
+                id="current-user-input"
+                type="text"
+                placeholder="Zadejte jméno..."
+                class="bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none w-32 sm:w-36"
+              />
+            </div>
+
+            <button
+              id="btn-user-accounts"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/50 transition cursor-pointer"
+            >
+              Účty a práva (<span id="user-accounts-count">0</span>)
+            </button>
+
+            <button
+              id="btn-sign-out"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/50 transition cursor-pointer"
+              title="Odhlásit aktuální účet"
+            >
+              Odhlásit (<span id="auth-user-email-label">účet</span>)
+            </button>
+
+            <div
+              id="sync-status-badge"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700"
+              title="Stav uložení dat"
+            >
+              <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+              <span id="sync-text">Připojování...</span>
+            </div>
+
+            <button
+              id="btn-install-app"
+              type="button"
+              class="hidden px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition cursor-pointer"
+            >
+              Nainstalovat aplikaci
+            </button>
+
+            <button
+              id="btn-export-csv"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer"
+            >
+              Export CSV
+            </button>
+
+            <button
+              id="btn-reset-seed"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-800/70 transition cursor-pointer"
+            >
+              Obnovit výchozí CSV data
+            </button>
+          </div>
+        </div>
+
+        <!-- Hlavní záložky -->
+        <nav class="flex gap-2 mt-3.5 pt-2.5 border-t border-slate-800 overflow-x-auto" aria-label="Hlavní záložky">
+          <button
+            id="tab-kontrola"
+            type="button"
+            class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap cursor-pointer bg-blue-600 text-white shadow-sm inline-flex items-center gap-2"
+          >
+            <span>Kontrola a STK</span>
+            <span id="nav-reminder-badge" class="hidden px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-500 text-white">0</span>
+          </button>
+          <button
+            id="tab-kalendar"
+            type="button"
+            class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white inline-flex items-center gap-2"
+          >
+            <span>Plánovací kalendář</span>
+            <span id="nav-tasks-badge" class="hidden px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-500 text-slate-950">0</span>
+          </button>
+          <button
+            id="tab-checklist"
+            type="button"
+            class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white inline-flex items-center gap-2"
+          >
+            <span>Zápis do checklistu</span>
+            <span id="nav-checklist-completion" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-700 text-slate-200">0%</span>
+          </button>
+          <button
+            id="tab-tankovani"
+            type="button"
+            class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white"
+          >
+            Kontrola tankování
+          </button>
+          <button
+            id="tab-spz"
+            type="button"
+            class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white inline-flex items-center gap-2"
+          >
+            <span>Seznam SPZ</span>
+            <span id="nav-spz-count" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-700 text-slate-200">0</span>
+          </button>
+          <button
+            id="tab-archiv"
+            type="button"
+            class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-white inline-flex items-center gap-2"
+          >
+            <span>Archiv</span>
+            <span id="nav-archiv-count" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-700 text-slate-200">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Notifikační banner -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+    <!-- Hlavní obsah aplikace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+      <!-- ZÁLOŽKA 1: KONTROLA A STK -->
+      <section id="view-kontrola" class="space-y-6">
+        <div id="reminders-panel" class="bg-white rounded-2xl shadow-sm border border-amber-300 overflow-hidden">
+          <div class="px-5 py-3.5 bg-amber-50/90 border-b border-amber-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-500 text-white font-bold text-sm">!</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">
+                  Připomínání termínů, úkolů a upozornění (<span id="reminder-total-count">0</span>)
+                </h2>
+                <p id="reminders-subtitle" class="text-xs text-slate-600">Automaticky hlídá STK, příští kontroly, FRC certifikáty, kalibrace, prohlídky i naplánované závady z kalendáře.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="reminder-horizon-select" class="text-xs font-medium text-slate-600">Předstih:</label>
+              <select
+                id="reminder-horizon-select"
+                class="rounded-xl border border-amber-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              >
+                <option value="14">Do 14 dnů</option>
+                <option value="30" selected>Do 30 dnů</option>
+                <option value="60">Do 60 dnů</option>
+                <option value="90">Do 90 dnů</option>
+              </select>
+
+              <button
+                id="btn-enable-browser-notif"
+                type="button"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white transition cursor-pointer"
+              >
+                Upozornění v prohlížeči
+              </button>
+
+              <button
+                id="btn-toggle-reminders"
+                type="button"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-amber-100 text-slate-700 border border-amber-300 transition cursor-pointer"
+              >
+                Sbalit / Rozbalit
+              </button>
+            </div>
+          </div>
+
+          <div id="reminders-list-body" class="p-4 max-h-64 overflow-y-auto divide-y divide-slate-100"></div>
+        </div>
+
+        <div id="kontrola-kpi-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">CELKEM VOZIDEL</p>
+            <p id="kpi-celkem" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">0</p>
+            <p class="text-xs text-slate-400 mt-1">Všechny evidované SPZ</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-rose-200 bg-rose-50/40">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-700">PROŠLÉ STK / KONTROLY</p>
+            <p id="kpi-prosle" class="text-2xl sm:text-3xl font-bold text-rose-700 mt-1">0</p>
+            <p class="text-xs text-rose-600/80 mt-1">Po termínu (≤ 0 dní)</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-rose-200">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-600">KRITICKÉ STK (DO 30 D.)</p>
+            <p id="kpi-kriticke-stk" class="text-2xl sm:text-3xl font-bold text-rose-600 mt-1">0</p>
+            <p class="text-xs text-slate-500 mt-1">STK do 30 dnů</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200 bg-amber-50/40">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">PŘÍŠTÍ KONTROLA (DO 30 D.)</p>
+            <p id="kpi-pristi-30" class="text-2xl sm:text-3xl font-bold text-amber-700 mt-1">0</p>
+            <p class="text-xs text-amber-700/80 mt-1">Servis / kontrola ≤ 30 dnů</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-200 bg-emerald-50/30">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">V POŘÁDKU (&gt; 30 D.)</p>
+            <p id="kpi-v-poradku" class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">0</p>
+            <p class="text-xs text-emerald-700/80 mt-1">Termíny v pořádku</p>
+          </div>
+
+          <div id="kpi-card-frc" class="bg-white rounded-2xl p-4 shadow-sm border border-blue-200 bg-blue-50/40">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-blue-700">BLÍŽÍ SE DATUM FRC</p>
+            <p id="kpi-frc" class="text-2xl sm:text-3xl font-bold text-blue-700 mt-1">0</p>
+            <p class="text-xs text-blue-700/80 mt-1">Certifikát FRC do 90 dnů</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex flex-col sm:flex-row gap-3 flex-1">
+            <div class="relative flex-1 max-w-xs">
+              <label for="search-spz-kontrola" class="sr-only">Hledat podle SPZ nebo závady</label>
+              <input
+                id="search-spz-kontrola"
+                type="text"
+                placeholder="Hledat SPZ, typ, závadu..."
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <div>
+              <label for="filter-hlidani" class="sr-only">Filtr podle stavu hlídání</label>
+              <select
+                id="filter-hlidani"
+                class="w-full sm:w-auto rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="ALL">Všechny stavy hlídání</option>
+                <option value="PROSLE">Prošlé STK / kontroly</option>
+                <option value="KRITICKE_STK">Kritické STK (do 30 dnů)</option>
+                <option value="PRISTI_30">Příští kontrola (do 30 dnů)</option>
+                <option id="filter-opt-frc" value="FRC">Blíží se datum FRC</option>
+                <option value="ZAVADA">Aktivní závada / poškození</option>
+                <option value="OK">V pořádku (&gt; 30 dnů)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btn-quick-open-calendar"
+              type="button"
+              class="w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer"
+            >
+              + Zapsat závadu / úkol do kalendáře
+            </button>
+            <button
+              id="btn-open-add-spz-kontrola"
+              type="button"
+              class="w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer"
+            >
+              + Přidat novou SPZ
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Automaticky seřazený přehled vozidel</h2>
+              <p class="text-xs text-slate-500">Kliknutím na SPZ otevřete checklist s možností tisku. Seřazeno podle nejbližšího termínu a závad.</p>
+            </div>
+            <span id="kontrola-count-label" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-200/80 text-slate-700">
+              0 záznamů
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-4 py-3 text-left font-semibold">SPZ</th>
+                  <th class="px-4 py-3 text-left font-semibold">Hlídání / Urgenční stav</th>
+                  <th class="px-4 py-3 text-left font-semibold">Nejbližší termín</th>
+                  <th class="px-4 py-3 text-left font-semibold">Stav</th>
+                  <th class="px-4 py-3 text-left font-semibold">STK</th>
+                  <th class="px-4 py-3 text-left font-semibold">Příští kontrola</th>
+                  <th id="th-frc" class="px-4 py-3 text-left font-semibold">Certifikát FRC</th>
+                  <th id="th-kalibrace" class="px-4 py-3 text-left font-semibold">Kalibrace</th>
+                  <th class="px-4 py-3 text-left font-semibold">Závady / Poškození</th>
+                  <th id="th-mth-pneu" class="px-4 py-3 text-left font-semibold">MTH / Pneu</th>
+                  <th class="px-4 py-3 text-left font-semibold">Zapsal</th>
+                  <th class="px-4 py-3 text-right font-semibold">Akce</th>
+                </tr>
+              </thead>
+              <tbody id="kontrola-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZÁLOŽKA: PLÁNOVACÍ KALENDÁŘ -->
+      <section id="view-kalendar" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 h-fit space-y-4">
+            <div class="border-b border-slate-200 pb-3">
+              <h2 id="cal-form-title" class="text-lg font-bold text-slate-900">Plánovací kalendář – Zapsat závadu / úkol</h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Zadejte SPZ návěsu nebo auta, datum (výchozí je dnešní) a poznámku, co je rozbité nebo potřeba vyřešit. Úkol se automaticky připomene i v horním přehledu.
+              </p>
+            </div>
+
+            <form id="form-calendar-task" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="cal-task-spz" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    SPZ návěsu / auta *
+                  </label>
+                  <input
+                    id="cal-task-spz"
+                    list="spz-datalist"
+                    type="text"
+                    required
+                    placeholder="např. 5ST 7143"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="cal-task-date" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                      Datum *
+                    </label>
+                    <button
+                      id="cal-btn-today-date"
+                      type="button"
+                      class="text-xs font-semibold text-blue-600 hover:text-blue-800 px-2 py-0.5 rounded-lg bg-blue-50 cursor-pointer"
+                    >
+                      Dnes
+                    </button>
+                  </div>
+                  <input
+                    id="cal-task-date"
+                    type="date"
+                    required
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="cal-task-priority" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Priorita / typ záznamu
+                  </label>
+                  <select
+                    id="cal-task-priority"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="Závada / Oprava">Závada / Oprava (rozbité)</option>
+                    <option value="Servis / Kontrola">Plánovaný servis / kontrola</option>
+                    <option value="Objednat díl">Objednat náhradní díl</option>
+                    <option value="Připomínka">Obecná připomínka</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="cal-task-author" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Zapsal technik
+                  </label>
+                  <input
+                    id="cal-task-author"
+                    type="text"
+                    placeholder="Jméno technika..."
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="cal-task-note" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Poznámka (co je rozbité / popis úkolu) *
+                </label>
+                <textarea
+                  id="cal-task-note"
+                  rows="3"
+                  required
+                  placeholder="Např. Rozbité zadní levé světlo, prasklá vzduchová hadice, objednat na dílnu..."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                ></textarea>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                  <input id="cal-task-sync-defect" type="checkbox" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                  <span>Propsat poznámku i do sloupce Závady v přehledu STK</span>
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer"
+              >
+                + Uložit do plánovacího kalendáře
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                <div>
+                  <h3 id="cal-month-label" class="text-base sm:text-lg font-bold text-slate-900 capitalize">Kalendář</h3>
+                  <p class="text-xs text-slate-500">Kliknutím na den vyberete datum pro nový zápis nebo vyfiltrujete úkoly daného dne.</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    id="cal-prev-month"
+                    type="button"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                  >
+                    ← Předchozí
+                  </button>
+                  <button
+                    id="cal-current-month"
+                    type="button"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 cursor-pointer"
+                  >
+                    Dnes
+                  </button>
+                  <button
+                    id="cal-next-month"
+                    type="button"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                  >
+                    Další →
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold uppercase text-slate-400">
+                <div>Po</div>
+                <div>Út</div>
+                <div>St</div>
+                <div>Čt</div>
+                <div>Pá</div>
+                <div>So</div>
+                <div>Ne</div>
+              </div>
+              <div id="cal-days-grid" class="grid grid-cols-7 gap-1.5"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">Naplánované úkoly a hlášené závady (<span id="cal-tasks-count">0</span>)</h3>
+                  <p id="cal-filter-info" class="text-xs text-slate-500">Zobrazeny všechny aktivní i splněné záznamy.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <input
+                    id="cal-search-input"
+                    type="text"
+                    placeholder="Hledat SPZ / poznámku..."
+                    class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <select
+                    id="cal-status-filter"
+                    class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="OPEN">Pouze nevyřízené</option>
+                    <option value="ALL">Všechny (včetně hotových)</option>
+                    <option value="DONE">Pouze vyřízené</option>
+                  </select>
+                  <button
+                    id="cal-clear-date-filter"
+                    type="button"
+                    class="hidden px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-100 text-amber-800 hover:bg-amber-200 cursor-pointer"
+                  >
+                    Zrušit filtr dne ×
+                  </button>
+                </div>
+              </div>
+
+              <div id="cal-reminder-banner" class="hidden mx-4 mt-3 rounded-xl border border-rose-200 bg-rose-50/90 px-3.5 py-2.5 text-xs text-rose-900"></div>
+              <div id="cal-tasks-list" class="divide-y divide-slate-100 max-h-[460px] overflow-y-auto"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZÁLOŽKA 2: ZÁPIS DO CHECKLISTU -->
+      <section id="view-checklist" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex-1">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                Dokončenost checklistu (pouze odkliknuté / zvolené položky)
+              </span>
+              <span id="checklist-completion-summary" class="text-xs font-bold text-blue-700">
+                0 / 0 položek (0%)
+              </span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="checklist-completion-bar" class="h-full bg-blue-600 transition-all duration-200" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="text-xs text-slate-500">
+            Po uložení se formulář automaticky vyčistí a starší checklist stejné SPZ se přesune do <strong>Archivu</strong>.
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form id="checklist-form" class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+            <div class="border-b border-slate-200 pb-4 flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 id="checklist-form-title" class="text-lg font-bold text-slate-900">Rychlý přepis propiskového checklistu</h2>
+                <p id="checklist-form-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Vyplňte údaje z protokolu. Po uložení se stránka automaticky vyčistí pro další zápis.
+                </p>
+              </div>
+              <button
+                id="cl-btn-print-current"
+                type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer"
+              >
+                Vytisknout checklist
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cl-spz" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  SPZ vozidla / přípojného vozidla *
+                </label>
+                <input
+                  id="cl-spz"
+                  list="spz-datalist"
+                  type="text"
+                  required
+                  placeholder="např. 6SH2610 nebo 7SR2384"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <datalist id="spz-datalist"></datalist>
+              </div>
+
+              <div>
+                <label for="cl-technik" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Jméno technika / mechanika *
+                </label>
+                <input
+                  id="cl-technik"
+                  type="text"
+                  required
+                  placeholder="Kdo prohlídku provedl"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="cl-datum-prohlidky" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                    Datum prohlídky *
+                  </label>
+                  <button
+                    id="cl-btn-today"
+                    type="button"
+                    class="text-xs font-semibold text-blue-600 hover:text-blue-800 px-2 py-0.5 rounded-lg bg-blue-50 cursor-pointer"
+                  >
+                    Dnes
+                  </button>
+                </div>
+                <input
+                  id="cl-datum-prohlidky"
+                  type="date"
+                  required
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              <div>
+                <label for="cl-pristi-servis" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Datum příštího servisu / kontroly
+                </label>
+                <input
+                  id="cl-pristi-servis"
+                  type="date"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              <div>
+                <label id="lbl-cl-agregat-typ" for="cl-agregat-typ" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Typ agregátu / vozidla
+                </label>
+                <select
+                  id="cl-agregat-typ"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">— Vyberte typ —</option>
+                  <option value="Carrier">Carrier</option>
+                  <option value="Thermoking">Thermoking</option>
+                  <option value="Mercedes-Benz">Mercedes-Benz</option>
+                  <option value="Volvo">Volvo</option>
+                  <option value="MAN">MAN</option>
+                  <option value="Scania">Scania</option>
+                  <option value="Krone ZZ">Krone ZZ</option>
+                  <option value="Schwarzmüller Z2">Schwarzmüller Z2</option>
+                </select>
+              </div>
+
+              <div>
+                <label id="lbl-cl-mth" for="cl-mth" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Motohodiny Diesel MTH
+                </label>
+                <input
+                  id="cl-mth"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="např. 5240"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="cl-palivo" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Stav paliva v nádrži
+                </label>
+                <select
+                  id="cl-palivo"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">— Nezadáno —</option>
+                  <option value="Plná (4/4)">Plná (4/4)</option>
+                  <option value="3/4">3/4</option>
+                  <option value="1/2">1/2</option>
+                  <option value="1/4">1/4</option>
+                  <option value="Rezerva / Prázdná">Rezerva / Prázdná</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Sekce A -->
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <button
+                type="button"
+                data-collapse-target="sec-pneu"
+                class="w-full flex items-center justify-between text-left py-1 cursor-pointer"
+              >
+                <span id="sec-a-heading" class="text-xs font-bold uppercase tracking-wider text-slate-800">
+                  A. Měření dezénu, stav pneumatik a brzdové soustavy
+                </span>
+                <span class="text-xs text-slate-400">Rozbalit / Sbalit</span>
+              </button>
+              <div id="sec-pneu" class="space-y-3">
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                  <table class="min-w-full text-xs divide-y divide-slate-200">
+                    <thead class="bg-slate-50 text-slate-600 uppercase">
+                      <tr>
+                        <th class="px-2.5 py-2 text-left font-semibold">Pozice kola</th>
+                        <th class="px-2.5 py-2 text-left font-semibold">Dezén (mm)</th>
+                        <th class="px-2.5 py-2 text-left font-semibold">Tlak (bar)</th>
+                        <th class="px-2.5 py-2 text-left font-semibold">Značka</th>
+                        <th class="px-2.5 py-2 text-left font-semibold">Vizuální stav / Poškození</th>
+                      </tr>
+                    </thead>
+                    <tbody id="wheel-measurements-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+                  </table>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label id="lbl-tlak-pneu" for="cl-tlak-pneu" class="block text-xs font-semibold text-slate-600 mb-1">Tlak v pneu</label>
+                    <select id="cl-tlak-pneu" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                      <option value="">— Nezadáno —</option>
+                      <option value="OK">OK</option>
+                      <option value="Doplněno">Doplněno</option>
+                      <option value="Provést kontrolu">Provést kontrolu</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="cl-pneu-pozn" class="block text-xs font-semibold text-slate-600 mb-1">Poznámka k pneumatikám / tlaku</label>
+                    <input id="cl-pneu-pozn" type="text" placeholder="Poznámka..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                  </div>
+
+                  <div>
+                    <label id="lbl-kotouce" for="cl-kotouce" class="block text-xs font-semibold text-slate-600 mb-1">Stav brzdových kotoučů</label>
+                    <select id="cl-kotouce" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                      <option value="">— Nezadáno —</option>
+                      <option value="V normě">V normě</option>
+                      <option value="Poškozené">Poškozené</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="cl-kotouce-pozn" class="block text-xs font-semibold text-slate-600 mb-1">Poznámka k brzdovým kotoučům</label>
+                    <input id="cl-kotouce-pozn" type="text" placeholder="Poznámka..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                  </div>
+
+                  <div>
+                    <label id="lbl-vzduch" for="cl-vzduch" class="block text-xs font-semibold text-slate-600 mb-1">Vzduchový systém a těsnost okruhu</label>
+                    <select id="cl-vzduch" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                      <option value="">— Nezadáno —</option>
+                      <option value="OK">OK</option>
+                      <option value="Únik">Únik</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="cl-vzduch-pozn" class="block text-xs font-semibold text-slate-600 mb-1">Poznámka ke vzduchovému systému</label>
+                    <input id="cl-vzduch-pozn" type="text" placeholder="Poznámka..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                  </div>
+
+                  <div>
+                    <label id="lbl-mechy" for="cl-mechy" class="block text-xs font-semibold text-slate-600 mb-1">Stav měchů</label>
+                    <select id="cl-mechy" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                      <option value="">— Nezadáno —</option>
+                      <option value="V normě">V normě</option>
+                      <option value="Poškozené">Poškozené</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="cl-mechy-pozn" class="block text-xs font-semibold text-slate-600 mb-1">Poznámka k měchům</label>
+                    <input id="cl-mechy-pozn" type="text" placeholder="Poznámka..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sekce B -->
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <button
+                type="button"
+                data-collapse-target="sec-skrin"
+                class="w-full flex items-center justify-between text-left py-1 cursor-pointer"
+              >
+                <span id="sec-b-heading" class="text-xs font-bold uppercase tracking-wider text-slate-800">
+                  B. Stav skříně / nástavby, izolace a dělicí přepážka
+                </span>
+                <span class="text-xs text-slate-400">Rozbalit / Sbalit</span>
+              </button>
+              <div id="sec-skrin" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label id="lbl-vnitrni-plast" for="cl-vnitrni-plast" class="block text-xs font-semibold text-slate-600 mb-1">Vnitřní plášť a podlaha</label>
+                  <select id="cl-vnitrni-plast" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="OK">OK</option>
+                    <option value="Poškozeno">Poškozeno</option>
+                  </select>
+                </div>
+                <div>
+                  <label id="lbl-vnitrni-plast-popis" for="cl-vnitrni-plast-popis" class="block text-xs font-semibold text-slate-600 mb-1">Popis poškození (vnitřní plášť a podlaha)</label>
+                  <input id="cl-vnitrni-plast-popis" type="text" placeholder="Popis poškození..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div>
+                  <label id="lbl-vnejsi-plast" for="cl-vnejsi-plast" class="block text-xs font-semibold text-slate-600 mb-1">Vnější plášť a střecha</label>
+                  <select id="cl-vnejsi-plast" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="OK">OK</option>
+                    <option value="Poškozeno">Poškozeno</option>
+                  </select>
+                </div>
+                <div>
+                  <label id="lbl-vnejsi-plast-popis" for="cl-vnejsi-plast-popis" class="block text-xs font-semibold text-slate-600 mb-1">Popis poškození (vnější plášť a střecha)</label>
+                  <input id="cl-vnejsi-plast-popis" type="text" placeholder="Popis poškození..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div>
+                  <label id="lbl-agregat-vnitrni" for="cl-agregat-vnitrni" class="block text-xs font-semibold text-slate-600 mb-1">Stav nástavby / agregátu</label>
+                  <select id="cl-agregat-vnitrni" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="OK">OK</option>
+                    <option value="Poškozeno">Poškozeno</option>
+                  </select>
+                </div>
+                <div>
+                  <label id="lbl-agregat-vnitrni-popis" for="cl-agregat-vnitrni-popis" class="block text-xs font-semibold text-slate-600 mb-1">Popis (stav nástavby / agregátu)</label>
+                  <input id="cl-agregat-vnitrni-popis" type="text" placeholder="Popis..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div>
+                  <label id="lbl-tesneni-sbs" for="cl-tesneni-sbs" class="block text-xs font-semibold text-slate-600 mb-1">Těsnění vrat a zámky (SBS)</label>
+                  <select id="cl-tesneni-sbs" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="Funkční">Funkční</option>
+                    <option value="Poškozeno">Poškozeno</option>
+                  </select>
+                </div>
+                <div>
+                  <label id="lbl-tesneni-sbs-popis" for="cl-tesneni-sbs-popis" class="block text-xs font-semibold text-slate-600 mb-1">Popis (těsnění vrat a zámky)</label>
+                  <input id="cl-tesneni-sbs-popis" type="text" placeholder="Popis..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div>
+                  <label id="lbl-vule-panty" for="cl-vule-panty" class="block text-xs font-semibold text-slate-600 mb-1">Vůle v pantech / zámcích</label>
+                  <select id="cl-vule-panty" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="V normě">V normě</option>
+                    <option value="Vůle">Vůle</option>
+                  </select>
+                </div>
+                <div>
+                  <label id="lbl-vule-panty-pozn" for="cl-vule-panty-pozn" class="block text-xs font-semibold text-slate-600 mb-1">Poznámka k vůli v pantech / zámcích</label>
+                  <input id="cl-vule-panty-pozn" type="text" placeholder="Poznámka..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div id="wrap-cl-prepazka-stav">
+                  <label id="lbl-prepazka" for="cl-prepažka" class="block text-xs font-semibold text-slate-600 mb-1">Dělicí přepážka (Multi-Temp)</label>
+                  <select id="cl-prepažka" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="Funkční">Funkční</option>
+                    <option value="Poškozeno">Poškozeno</option>
+                    <option value="Bez přepážky">Bez přepážky</option>
+                  </select>
+                </div>
+                <div id="wrap-cl-prepazka-pozn">
+                  <label for="cl-prepažka-pozn" class="block text-xs font-semibold text-slate-600 mb-1">Poznámka k dělicí přepážce</label>
+                  <input id="cl-prepažka-pozn" type="text" placeholder="Poznámka..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Sekce C -->
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <button
+                type="button"
+                data-collapse-target="sec-doklady"
+                class="w-full flex items-center justify-between text-left py-1 cursor-pointer"
+              >
+                <span id="sec-c-heading" class="text-xs font-bold uppercase tracking-wider text-slate-800">
+                  C. Kontrola příslušenství, termínů a dokladů
+                </span>
+                <span class="text-xs text-slate-400">Rozbalit / Sbalit</span>
+              </button>
+              <div id="sec-doklady" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div id="wrap-cl-datalogger">
+                  <label for="cl-datalogger" class="block text-xs font-semibold text-slate-600 mb-1">Datalogger / Teploměr</label>
+                  <select id="cl-datalogger" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="OK">OK</option>
+                    <option value="Závada">Závada</option>
+                  </select>
+                </div>
+                <div id="wrap-cl-kalibrace">
+                  <label for="cl-kalibrace-datum" class="block text-xs font-semibold text-slate-600 mb-1">Datum další kalibrace (měsíc/rok)</label>
+                  <input id="cl-kalibrace-datum" type="month" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div id="wrap-cl-frc-stav">
+                  <label for="cl-frc-stav" class="block text-xs font-semibold text-slate-600 mb-1">Certifikát FRC</label>
+                  <select id="cl-frc-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="Přítomen">Přítomen</option>
+                    <option value="Chybí">Chybí</option>
+                  </select>
+                </div>
+                <div id="wrap-cl-frc-datum">
+                  <label for="cl-frc-datum" class="block text-xs font-semibold text-slate-600 mb-1">Platnost certifikátu FRC (měsíc/rok)</label>
+                  <input id="cl-frc-datum" type="month" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div id="wrap-cl-tiskarna">
+                  <label for="cl-tiskarna" class="block text-xs font-semibold text-slate-600 mb-1">Tiskárna / Papír</label>
+                  <select id="cl-tiskarna" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="OK">OK</option>
+                    <option value="Papír doplněný">Papír doplněný</option>
+                    <option value="Chybí">Chybí</option>
+                  </select>
+                </div>
+                <div id="wrap-cl-tiskarna-pozn">
+                  <label for="cl-tiskarna-pozn" class="block text-xs font-semibold text-slate-600 mb-1">Poznámka k tiskárně / papíru</label>
+                  <input id="cl-tiskarna-pozn" type="text" placeholder="Poznámka..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div id="wrap-cl-hadice-kabely" class="hidden">
+                  <label for="cl-hadice-kabely" class="block text-xs font-semibold text-slate-600 mb-1">Hadice a kabely (vzduch / ABS / elektro)</label>
+                  <select id="cl-hadice-kabely" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="OK">OK</option>
+                    <option value="Poškozené">Poškozené</option>
+                    <option value="Chybí">Chybí</option>
+                  </select>
+                </div>
+                <div id="wrap-cl-hadice-kabely-pozn" class="hidden">
+                  <label for="cl-hadice-kabely-pozn" class="block text-xs font-semibold text-slate-600 mb-1">Poznámka k hadicím a kabelům</label>
+                  <input id="cl-hadice-kabely-pozn" type="text" placeholder="Poznámka..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div id="wrap-cl-klic-kameny" class="hidden">
+                  <label for="cl-klic-kameny" class="block text-xs font-semibold text-slate-600 mb-1">Klíč na kameny</label>
+                  <select id="cl-klic-kameny" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="Přítomen">Přítomen</option>
+                    <option value="Chybí">Chybí</option>
+                    <option value="Doplněno">Doplněno</option>
+                  </select>
+                </div>
+                <div id="wrap-cl-klic-kameny-pozn" class="hidden">
+                  <label for="cl-klic-kameny-pozn" class="block text-xs font-semibold text-slate-600 mb-1">Poznámka ke klíči na kameny</label>
+                  <input id="cl-klic-kameny-pozn" type="text" placeholder="Poznámka..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div>
+                  <label id="lbl-rozperne-stav" for="cl-rozperne-stav" class="block text-xs font-semibold text-slate-600 mb-1">Rozpěrné tyče (stav)</label>
+                  <select id="cl-rozperne-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="OK">OK</option>
+                    <option value="Špatný">Špatný</option>
+                    <option value="Doplněno">Doplněno</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label for="cl-rozperne-pocet" class="block text-xs font-semibold text-slate-600 mb-1">Počet (ks)</label>
+                    <input id="cl-rozperne-pocet" type="number" min="0" placeholder="ks" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                  </div>
+                  <div>
+                    <label for="cl-rozperne-doplneno" class="block text-xs font-semibold text-slate-600 mb-1">Doplněno (ks)</label>
+                    <input id="cl-rozperne-doplneno" type="number" min="0" placeholder="ks" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                  </div>
+                </div>
+                <div class="sm:col-span-2">
+                  <label id="lbl-rozperne-pozn" for="cl-rozperne-pozn" class="block text-xs font-semibold text-slate-600 mb-1">Poznámka k rozpěrným tyčím</label>
+                  <input id="cl-rozperne-pozn" type="text" placeholder="Poznámka..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div>
+                  <label for="cl-hasic1-stav" class="block text-xs font-semibold text-slate-600 mb-1">Hasicí přístroj 1 / Tlak:</label>
+                  <select id="cl-hasic1-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="OK">OK</option>
+                    <option value="Špatný">Špatný</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cl-hasic1-revize" class="block text-xs font-semibold text-slate-600 mb-1">Hasicí přístroj 1: Revize (měsíc/rok)</label>
+                  <input id="cl-hasic1-revize" type="month" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div>
+                  <label for="cl-hasic2-stav" class="block text-xs font-semibold text-slate-600 mb-1">Hasicí přístroj 2 / Tlak:</label>
+                  <select id="cl-hasic2-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="OK">OK</option>
+                    <option value="Špatný">Špatný</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cl-hasic2-revize" class="block text-xs font-semibold text-slate-600 mb-1">Hasicí přístroj 2: Revize (měsíc/rok)</label>
+                  <input id="cl-hasic2-revize" type="month" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div>
+                  <label for="cl-lekarnicka-stav" class="block text-xs font-semibold text-slate-600 mb-1">Lékárnička: Stav</label>
+                  <select id="cl-lekarnicka-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="OK">OK</option>
+                    <option value="Chybí">Chybí</option>
+                    <option value="Doplněno">Doplněno</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cl-lekarnicka-exp" class="block text-xs font-semibold text-slate-600 mb-1">Lékárnička: Expirace (měsíc/rok)</label>
+                  <input id="cl-lekarnicka-exp" type="month" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div>
+                  <label for="cl-kliny-pocet" class="block text-xs font-semibold text-slate-600 mb-1">Zakládací klíny: Počet (ks)</label>
+                  <input id="cl-kliny-pocet" type="number" min="0" placeholder="Počet ks" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+                <div>
+                  <label for="cl-kliny-pozn" class="block text-xs font-semibold text-slate-600 mb-1">Poznámka k zakládacím klínům</label>
+                  <input id="cl-kliny-pozn" type="text" placeholder="Poznámka..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div>
+                  <label for="cl-znaceni-stav" class="block text-xs font-semibold text-slate-600 mb-1">Značení mrtvé úhly / Odrazky / Zástěrky</label>
+                  <select id="cl-znaceni-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="Kompletní">Kompletní</option>
+                    <option value="Poškozené">Poškozené</option>
+                    <option value="Doplněno">Doplněno</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cl-znaceni-pozn" class="block text-xs font-semibold text-slate-600 mb-1">Poznámka ke značení / zástěrkám</label>
+                  <input id="cl-znaceni-pozn" type="text" placeholder="Poznámka..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div>
+                  <label for="cl-zelena-karta-stav" class="block text-xs font-semibold text-slate-600 mb-1">Zelená karta</label>
+                  <select id="cl-zelena-karta-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="Přítomná">Přítomná</option>
+                    <option value="Chybí">Chybí</option>
+                    <option value="Doplněno">Doplněno</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cl-zelena-karta-platnost" class="block text-xs font-semibold text-slate-600 mb-1">Zelená karta: Datum platnosti</label>
+                  <input id="cl-zelena-karta-platnost" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div>
+                  <label for="cl-orv-stav" class="block text-xs font-semibold text-slate-600 mb-1">Technický průkaz (ORV)</label>
+                  <select id="cl-orv-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="Přítomný">Přítomný</option>
+                    <option value="Chybí">Chybí</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cl-stk-datum" class="block text-xs font-semibold text-slate-600 mb-1">Datum platnosti STK (ORV)</label>
+                  <input id="cl-stk-datum" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div id="wrap-cl-ew-stav">
+                  <label for="cl-ew-stav" class="block text-xs font-semibold text-slate-600 mb-1">EW tankovací karta</label>
+                  <select id="cl-ew-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="Přítomná">Přítomná</option>
+                    <option value="Chybí">Chybí</option>
+                  </select>
+                </div>
+                <div id="wrap-cl-ew-platnost">
+                  <label for="cl-ew-platnost" class="block text-xs font-semibold text-slate-600 mb-1">EW karta: Platnost (měsíc/rok)</label>
+                  <input id="cl-ew-platnost" type="month" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div id="wrap-cl-shell-stav">
+                  <label for="cl-shell-stav" class="block text-xs font-semibold text-slate-600 mb-1">Shell tankovací karta</label>
+                  <select id="cl-shell-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="Přítomná">Přítomná</option>
+                    <option value="Chybí">Chybí</option>
+                  </select>
+                </div>
+                <div id="wrap-cl-shell-platnost">
+                  <label for="cl-shell-platnost" class="block text-xs font-semibold text-slate-600 mb-1">Shell karta: Platnost (měsíc/rok)</label>
+                  <input id="cl-shell-platnost" type="month" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div id="wrap-cl-q8-stav">
+                  <label for="cl-q8-stav" class="block text-xs font-semibold text-slate-600 mb-1">Q8 tankovací karta</label>
+                  <select id="cl-q8-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="Přítomná">Přítomná</option>
+                    <option value="Chybí">Chybí</option>
+                  </select>
+                </div>
+                <div id="wrap-cl-q8-platnost">
+                  <label for="cl-q8-platnost" class="block text-xs font-semibold text-slate-600 mb-1">Q8 karta: Platnost (měsíc/rok)</label>
+                  <input id="cl-q8-platnost" type="month" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div id="wrap-cl-cepro-stav">
+                  <label for="cl-cepro-stav" class="block text-xs font-semibold text-slate-600 mb-1">Čepro tankovací karta</label>
+                  <select id="cl-cepro-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="Přítomná">Přítomná</option>
+                    <option value="Chybí">Chybí</option>
+                  </select>
+                </div>
+                <div id="wrap-cl-cepro-platnost">
+                  <label for="cl-cepro-platnost" class="block text-xs font-semibold text-slate-600 mb-1">Čepro karta: Platnost (měsíc/rok)</label>
+                  <input id="cl-cepro-platnost" type="month" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                </div>
+
+                <div>
+                  <label for="cl-palety-stav" class="block text-xs font-semibold text-slate-600 mb-1">Palety EUR</label>
+                  <select id="cl-palety-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900">
+                    <option value="">— Nezadáno —</option>
+                    <option value="Přítomné">Přítomné</option>
+                    <option value="Chybí">Chybí</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label for="cl-palety-chybi" class="block text-xs font-semibold text-slate-600 mb-1">Chybí (ks)</label>
+                    <input id="cl-palety-chybi" type="number" min="0" placeholder="ks" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                  </div>
+                  <div>
+                    <label for="cl-palety-pozn" class="block text-xs font-semibold text-slate-600 mb-1">Poznámka</label>
+                    <input id="cl-palety-pozn" type="text" placeholder="Poznámka..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sekce D -->
+            <div class="space-y-4 pt-3 border-t border-slate-100">
+              <div>
+                <label for="cl-vyhodnoceni" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Celkové vyhodnocení stavu vozidla / soupravy
+                </label>
+                <select
+                  id="cl-vyhodnoceni"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">— Nevybráno —</option>
+                  <option value="Schopen provozu">Schopen provozu</option>
+                  <option value="Schopen s podmínkou">Schopen s podmínkou</option>
+                  <option value="Neschopen provozu / Odstaveno">Neschopen provozu / Odstaveno</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="cl-soupis-oprav" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Soupis potřebných oprav / dílů k objednání
+                </label>
+                <textarea
+                  id="cl-soupis-oprav"
+                  rows="3"
+                  placeholder="Zapište potřebné opravy, díly k objednání nebo zjištěné závady..."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+              <button
+                id="cl-reset-btn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+              >
+                Vyčistit
+              </button>
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-5 py-3 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer"
+              >
+                Uložit checklist a propsat do evidence
+              </button>
+            </div>
+          </form>
+
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col">
+            <div class="border-b border-slate-200 pb-4 mb-4">
+              <h2 class="text-lg font-bold text-slate-900">Aktuální zapsané checklisty</h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Nejnovější protokol pro každou SPZ. Při vzniku dalšího checklistu na stejnou SPZ se předchozí záznam automaticky uloží do Archivu.
+              </p>
+            </div>
+
+            <div id="recent-checklists-list" class="space-y-3 flex-1 overflow-y-auto max-h-[760px] pr-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZÁLOŽKA 3: KONTROLA TANKOVÁNÍ (POUZE STŘEDISKO 230) -->
+      <section id="view-tankovani" class="hidden space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">CELKEM</p>
+            <p id="tank-kpi-celkem" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">0</p>
+            <p class="text-xs text-slate-400 mt-1">Všechna vozidla v evidenci tankování</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-200 bg-emerald-50/30">
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">KONTROLOVANÉ</p>
+            <p id="tank-kpi-kontrolovane" class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">0</p>
+            <p class="text-xs text-emerald-700/80 mt-1">Zapsaná kontrola nebo aktivní stav</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-amber-200 bg-amber-50/40">
+            <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">NEKONTROLOVANÉ</p>
+            <p id="tank-kpi-nekontrolovane" class="text-2xl sm:text-3xl font-bold text-amber-700 mt-1">0</p>
+            <p class="text-xs text-amber-700/80 mt-1">Zatím bez záznamu kontroly</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-blue-200 bg-blue-50/40">
+            <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">DATUM PŘÍŠTÍ KONTROLY</p>
+            <p id="tank-kpi-pristi-datum" class="text-xl sm:text-2xl font-bold text-blue-700 mt-1.5">—</p>
+            <p class="text-xs text-blue-700/80 mt-1">Nejbližší naplánovaný termín (+30 dnů)</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex flex-col sm:flex-row gap-3 flex-1">
+            <input
+              id="search-spz-tankovani"
+              type="text"
+              placeholder="Hledat SPZ, stav, hladinu paliva..."
+              class="w-full sm:max-w-xs rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <select
+              id="filter-tankovani-stav"
+              class="w-full sm:w-auto rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="ALL">Všechny záznamy</option>
+              <option value="KONTROLOVANE">Pouze kontrolované</option>
+              <option value="NEKONTROLOVANE">Pouze nekontrolované</option>
+            </select>
+          </div>
+
+          <button
+            id="btn-open-add-spz-tankovani"
+            type="button"
+            class="w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer"
+          >
+            + Přidat SPZ do tankování
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Samostatná agenda – Kontrola tankování</h2>
+              <p class="text-xs text-slate-500">Hladina paliva, víčka nádrže + klíče, stav motohodin a automatická příští kontrola (+30 dnů).</p>
+            </div>
+            <span id="tankovani-count-label" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-200/80 text-slate-700">
+              0 záznamů
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-4 py-3 text-left font-semibold">SPZ</th>
+                  <th class="px-4 py-3 text-left font-semibold">Stav</th>
+                  <th class="px-4 py-3 text-left font-semibold">Datum kontroly</th>
+                  <th class="px-4 py-3 text-left font-semibold">Hladina paliva při kontrole</th>
+                  <th class="px-4 py-3 text-left font-semibold">Víčka nádrže + klíče</th>
+                  <th class="px-4 py-3 text-left font-semibold">Stav motohodin</th>
+                  <th class="px-4 py-3 text-left font-semibold">Příští kontrola (+30 dnů)</th>
+                  <th class="px-4 py-3 text-left font-semibold">Zapsal</th>
+                  <th class="px-4 py-3 text-right font-semibold">Akce</th>
+                </tr>
+              </thead>
+              <tbody id="tankovani-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZÁLOŽKA 4: SEZNAM SPZ -->
+      <section id="view-spz" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 h-fit space-y-4">
+            <div class="border-b border-slate-200 pb-3">
+              <h2 class="text-lg font-bold text-slate-900">Přidat novou SPZ</h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Přidávat a mazat SPZ může přihlášený správce. Nová SPZ se založí do seznamu SPZ i hlavní evidence STK.
+              </p>
+            </div>
+
+            <form id="form-add-master-spz" class="space-y-4">
+              <div>
+                <label for="new-master-spz" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  SPZ vozidla / přívěsu *
+                </label>
+                <input
+                  id="new-master-spz"
+                  type="text"
+                  required
+                  placeholder="např. 7SA 1234"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              <div>
+                <label for="new-master-note" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Poznámka / typ vozidla / přívěsu (volitelné)
+                </label>
+                <input
+                  id="new-master-note"
+                  type="text"
+                  placeholder="např. Krone ZZ / Volvo FH 460..."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="w-full px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer"
+              >
+                + Přidat SPZ do evidence
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Aktivní seznam SPZ (<span id="spz-master-total">0</span>)</h2>
+                <p class="text-xs text-slate-500">Odstranění vyřazené SPZ z celé evidence je chráněno přihlášením správce.</p>
+              </div>
+              <input
+                id="search-master-spz"
+                type="text"
+                placeholder="Hledat SPZ..."
+                class="w-full sm:w-56 rounded-xl border border-slate-300 bg-white px-3.5 py-1.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-slate-200 text-sm">
+                <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+                  <tr>
+                    <th class="px-4 py-3 text-left font-semibold">#</th>
+                    <th class="px-4 py-3 text-left font-semibold">SPZ</th>
+                    <th class="px-4 py-3 text-left font-semibold">Poznámka</th>
+                    <th class="px-4 py-3 text-left font-semibold">Platnost STK</th>
+                    <th class="px-4 py-3 text-left font-semibold">Stav kontroly</th>
+                    <th class="px-4 py-3 text-right font-semibold">Akce</th>
+                  </tr>
+                </thead>
+                <tbody id="spz-master-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZÁLOŽKA 5: ARCHIV STARŠÍCH CHECKLISTŮ -->
+      <section id="view-archiv" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Archiv předchozích checklistů</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Když vytvoříte nový checklist pro SPZ, která již má uložený checklist, starší záznam se automaticky přesune sem. Mazání z archivu vyžaduje přihlášení správce.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="search-archiv-spz"
+              type="text"
+              placeholder="Hledat SPZ, technika, závadu..."
+              class="w-full sm:w-64 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <span id="archiv-count-label" class="inline-flex items-center justify-center text-xs font-semibold px-3.5 py-2 rounded-xl bg-slate-200/80 text-slate-700 whitespace-nowrap">
+              0 archivovaných záznamů
+            </span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-4 py-3 text-left font-semibold">SPZ</th>
+                  <th class="px-4 py-3 text-left font-semibold">Datum prohlídky</th>
+                  <th class="px-4 py-3 text-left font-semibold">Archivováno dne</th>
+                  <th class="px-4 py-3 text-left font-semibold">Vyhodnocení</th>
+                  <th class="px-4 py-3 text-left font-semibold">Dokončenost</th>
+                  <th class="px-4 py-3 text-left font-semibold">MTH / Palivo</th>
+                  <th class="px-4 py-3 text-left font-semibold">Opravy / Závady</th>
+                  <th class="px-4 py-3 text-left font-semibold">Technik</th>
+                  <th class="px-4 py-3 text-right font-semibold">Akce</th>
+                </tr>
+              </thead>
+              <tbody id="archiv-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Modální okno: Účty uživatelů a volba práv pro Středisko 230 / Středisko 220 -->
+    <div id="modal-user-accounts" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-slate-200 my-8 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Účty uživatelů a práva středisek</h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Vytvořte profil pro dalšího uživatele a zvolte oprávnění pro <strong>Středisko 230</strong>, <strong>Středisko 220</strong> nebo <strong>obě střediska</strong>.
+            </p>
+          </div>
+          <button id="close-modal-user-accounts" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 cursor-pointer">×</button>
+        </div>
+
+        <form id="form-create-user-account" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Vytvořit profil pro dalšího uživatele</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="new-acc-name" class="block text-xs font-semibold text-slate-600 mb-1">Jméno / uživatelské jméno *</label>
+              <input id="new-acc-name" type="text" required placeholder="např. Jan Novák" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900" />
+            </div>
+            <div>
+              <label for="new-acc-role" class="block text-xs font-semibold text-slate-600 mb-1">Role / oprávnění</label>
+              <select id="new-acc-role" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900">
+                <option value="Technik / Mechanik">Technik / Mechanik</option>
+                <option value="Dispečer / Vedoucí">Dispečer / Vedoucí</option>
+                <option value="Správce střediska">Správce střediska</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs font-semibold text-slate-600 mb-1.5">Přístupová práva ke střediskům *</span>
+            <div class="flex flex-wrap gap-4">
+              <label class="inline-flex items-center gap-2 text-sm font-medium text-slate-800 cursor-pointer">
+                <input id="new-acc-perm-f230" type="checkbox" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                <span>Středisko 230</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-sm font-medium text-slate-800 cursor-pointer">
+                <input id="new-acc-perm-220" type="checkbox" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                <span>Středisko 220</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-1">
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white transition cursor-pointer">
+              + Vytvořit profil
+            </button>
+          </div>
+        </form>
+
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Vytvořené profily uživatelů</div>
+          <div id="user-accounts-list" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden max-h-60 overflow-y-auto bg-white"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ostatní modální okna -->
+    <div id="modal-spz-checklist" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white rounded-2xl max-w-5xl w-full p-6 shadow-xl border border-slate-200 my-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+          <div>
+            <h3 id="modal-spz-checklist-title" class="text-lg sm:text-xl font-bold text-slate-900">Checklist vozidla</h3>
+            <p id="modal-spz-checklist-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-print-spz-checklist" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer">Vytisknout checklist</button>
+            <button id="btn-open-full-checklist-tab" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition cursor-pointer">Nový checklist (archivuje starý)</button>
+            <button id="close-modal-spz-checklist" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 cursor-pointer">×</button>
+          </div>
+        </div>
+        <div id="modal-spz-checklist-body" class="space-y-4 max-h-[75vh] overflow-y-auto pr-1 text-sm"></div>
+      </div>
+    </div>
+
+    <div id="modal-edit-kontrola" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-slate-200 my-8">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+          <h3 id="modal-kontrola-title" class="text-lg font-bold text-slate-900">Upravit záznam vozidla</h3>
+          <button id="close-modal-kontrola" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 cursor-pointer">×</button>
+        </div>
+        <form id="form-edit-kontrola" class="space-y-4">
+          <input type="hidden" id="edit-k-id" />
+          <input type="hidden" id="edit-k-is-new" value="false" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="edit-k-spz" class="block text-xs font-semibold uppercase text-slate-600 mb-1">SPZ *</label>
+              <input id="edit-k-spz" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium" />
+            </div>
+            <div>
+              <label for="edit-k-stav" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Stav</label>
+              <select id="edit-k-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <option value="Nezahájeno">Nezahájeno</option>
+                <option value="Probíhá">Probíhá</option>
+                <option value="Dokončeno">Dokončeno</option>
+              </select>
+            </div>
+            <div>
+              <label for="edit-k-stk" class="block text-xs font-semibold uppercase text-slate-600 mb-1">STK (platnost do)</label>
+              <input id="edit-k-stk" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="edit-k-datum-kontroly" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Datum kontroly</label>
+              <input id="edit-k-datum-kontroly" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="edit-k-pristi-kontrola" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Příští kontrola</label>
+              <input id="edit-k-pristi-kontrola" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div id="wrap-edit-k-frc">
+              <label for="edit-k-frc" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Certifikát FRC</label>
+              <input id="edit-k-frc" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div id="wrap-edit-k-kalibrace">
+              <label for="edit-k-kalibrace" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Kalibrace měřidel</label>
+              <input id="edit-k-kalibrace" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div id="wrap-edit-k-mth">
+              <label for="edit-k-mth" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Stav motohodin / km</label>
+              <input id="edit-k-mth" type="text" placeholder="např. 5178" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label id="lbl-edit-k-stav-pneu" for="edit-k-stav-pneu" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Stav pneumatik / typ</label>
+              <input id="edit-k-stav-pneu" type="text" placeholder="např. A1 11mm - nové" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div id="wrap-edit-k-tlak-pneu">
+              <label for="edit-k-tlak-pneu" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Tlak pneumatik</label>
+              <input id="edit-k-tlak-pneu" type="text" placeholder="např. Doplněno / V pořádku" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label for="edit-k-zavada" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Závada</label>
+            <input id="edit-k-zavada" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label for="edit-k-poskozeni" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Poškození</label>
+            <input id="edit-k-poskozeni" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+            <button id="delete-modal-kontrola" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 transition cursor-pointer">Smazat záznam</button>
+            <div class="flex gap-2 ml-auto">
+              <button id="cancel-modal-kontrola" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Zrušit</button>
+              <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">Uložit změny</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="modal-edit-tankovani" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 my-8">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+          <h3 id="modal-tankovani-title" class="text-lg font-bold text-slate-900">Upravit kontrolu tankování</h3>
+          <button id="close-modal-tankovani" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 cursor-pointer">×</button>
+        </div>
+        <form id="form-edit-tankovani" class="space-y-4">
+          <input type="hidden" id="edit-t-id" />
+          <input type="hidden" id="edit-t-is-new" value="false" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="edit-t-spz" class="block text-xs font-semibold uppercase text-slate-600 mb-1">SPZ *</label>
+              <input id="edit-t-spz" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium" />
+            </div>
+            <div>
+              <label for="edit-t-stav" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Stav</label>
+              <select id="edit-t-stav" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <option value="Nezahájeno">Nezahájeno</option>
+                <option value="Měsíční kontrola">Měsíční kontrola</option>
+                <option value="Dokončeno">Dokončeno</option>
+              </select>
+            </div>
+            <div>
+              <label for="edit-t-datum" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Datum kontroly</label>
+              <input id="edit-t-datum" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="edit-t-palivo" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Hladina paliva při kontrole</label>
+              <input id="edit-t-palivo" type="text" placeholder="např. Plná (4/4)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="edit-t-vicka" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Víčka nádrže + klíče</label>
+              <input id="edit-t-vicka" type="text" placeholder="např. V pořádku" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="edit-t-mth" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Stav motohodin</label>
+              <input id="edit-t-mth" type="text" placeholder="např. 5178" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+            <button id="delete-modal-tankovani" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 transition cursor-pointer">Smazat záznam</button>
+            <div class="flex gap-2 ml-auto">
+              <button id="cancel-modal-tankovani" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Zrušit</button>
+              <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">Uložit záznam</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="modal-confirm-delete" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+        <h3 id="confirm-delete-title" class="text-lg font-bold text-slate-900">Potvrdit smazání</h3>
+        <p id="confirm-delete-desc" class="text-sm text-slate-600 leading-relaxed">Opravdu chcete tento záznam smazat?</p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancel-confirm-delete" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Zrušit</button>
+          <button id="execute-confirm-delete" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">Ano, smazat</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-confirm-reset" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">Obnovit výchozí CSV data?</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Tato akce přepíše aktuální sdílená data aktuálního střediska výchozími daty. Úpravy provedené týmem budou nahrazeny.
+        </p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancel-reset-seed" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Zrušit</button>
+          <button id="confirm-reset-seed" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">Ano, obnovit výchozí data</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="print-checklist-sheet" class="hidden bg-white text-slate-900"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBAGl9T8gINNjgKY8hZagItzNMTkn5_BYo",
+      authDomain: "navesy-230.firebaseapp.com",
+      projectId: "navesy-230",
+      storageBucket: "navesy-230.firebasestorage.app",
+      messagingSenderId: "609525524829",
+      appId: "1:609525524829:web:1a8f50e5cc92eca63520b4",
+      measurementId: "G-0552WL878N"
+    };
+
+    const TIRE_BRANDS = [
+      "Goodyear",
+      "Continental",
+      "Prometeon",
+      "Pirelli",
+      "Michelin",
+      "Bridgestone"
+    ];
+
+    const CENTERS = {
+      STREDISKO_230: {
+        id: "STREDISKO_230",
+        badge: "230",
+        title: "Středisko 230 – Evidence a hlídání STK",
+        subtitle: "Kliknutím na odznak 230 přepnete na Středisko 220",
+        firestoreDocId: "friga-230",
+        localStorageKey: "friga230_shared_state_v6"
+      },
+      STREDISKO_220: {
+        id: "STREDISKO_220",
+        badge: "220",
+        title: "Středisko 220 – 220-Doprava WB Kladno (Weksly / Brejky)",
+        subtitle: "Kliknutím na odznak 220 přepnete zpět na Středisko 230",
+        firestoreDocId: "stredisko-220",
+        localStorageKey: "friga230_stredisko_220_state_v2"
+      }
+    };
+
+    const USER_ACCOUNTS_STORAGE_KEY = "friga230_user_accounts_v1";
+
+    const INITIAL_SEED_DATA = {
+      kontrola: [
+        { spz: "5ST 7143", stav: "Probíhá", stk: "2027-02-01", datumKontroly: "2026-11-18", pristiKontrola: "2027-01-18", zavada: "", poskozeni: "Odřený pravý bok", motohodiny: "", frc: "2028-12", kalibrace: "", stavPneu: "A1 11mm - nové", tlakPneu: "Doplněno", zapsal: "Původní evidence" },
+        { spz: "3SZ 6675", stav: "Dokončeno", stk: "2027-06-01", datumKontroly: "2026-11-18", pristiKontrola: "2027-01-18", zavada: "", poskozeni: "Utržená p.p. lišta rohu návěsu", motohodiny: 5178, frc: "2029-11", kalibrace: "", stavPneu: "A2 4mm - 8mm", tlakPneu: "V pořádku", zapsal: "Původní evidence" },
+        { spz: "6SE 9348", stav: "Probíhá", stk: "2027-07-01", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "Doplnit zelenou kartu", motohodiny: "", frc: "2029-06", kalibrace: "2027-09", stavPneu: "A1 11mm - nové", tlakPneu: "Provést kontrolu", zapsal: "Původní evidence" },
+        { spz: "6SE 9359", stav: "Dokončeno", stk: "2027-07-14", datumKontroly: "2026-11-19", pristiKontrola: "2027-01-19", zavada: "Zástěrky + schůdky oprava", poskozeni: "", motohodiny: 1960, frc: "2029-06", kalibrace: "", stavPneu: "A2 4mm - 8mm", tlakPneu: "Doplněno", zapsal: "Původní evidence" },
+        { spz: "2SI 7530", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "2SI 7531", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SB 9344", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SB 9345", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SB 9347", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SB 9348", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SB 9349", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SB 9429", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SK 9314", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SK 9402", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SK 9403", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SV 7691", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SV 7692", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SY 1776", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SY 9274", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SY 9309", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SY 9310", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "3SY 9311", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "4SU 5018", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "5SD 6120", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "5SD 6121", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "5SD 6122", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "5SD 6123", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "5SL 1548", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "5SL 1549", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "5SN 7783", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "5SN 7784", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "6SE 9347", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "6SE 9356", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "6SE 9357", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "6SE 9358", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "6SF 0541", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "6SF 0542", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "6SF 0588", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "6SF 0601", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "6SF 0610", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" },
+        { spz: "6SV 0783", stav: "Nezahájeno", stk: "", datumKontroly: "", pristiKontrola: "", zavada: "", poskozeni: "", motohodiny: "", frc: "", kalibrace: "", stavPneu: "", tlakPneu: "", zapsal: "Původní evidence" }
+      ],
+      tankovani: [
+        { spz: "2SI 7530", stav: "Měsíční kontrola", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "2026-02-01", vickaKlice: "V pořádku", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "2SI 7531", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SB 9344", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SB 9345", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SB 9347", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SB 9348", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SB 9349", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SB 9429", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SK 9314", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SK 9402", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SK 9403", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SV 7691", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SV 7692", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SY 1776", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SY 9274", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SY 9309", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SY 9310", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SY 9311", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "3SZ 6675", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "4SU 5018", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "5SD 6120", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "5SD 6121", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "5SD 6122", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "5SD 6123", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "5SL 1548", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "5SL 1549", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "5SN 7783", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "5SN 7784", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "5ST 7143", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "6SE 9347", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "6SE 9348", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "6SE 9356", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "6SE 9357", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "6SE 9358", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "6SE 9359", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "6SF 0541", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "6SF 0542", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "6SF 0588", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "6SF 0601", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "6SF 0610", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" },
+        { spz: "6SV 0783", stav: "Nezahájeno", datumKontroly: "", pristiKontrola: "", hladinaPaliva: "", vickaKlice: "", motohodiny: "", zapsal: "Původní evidence" }
+      ]
+    };
+
+    const STREDISKO_220_AUTA = [
+      ["6SH2610", "MERCEDES BENZ 6X2 2548"],
+      ["6SH2607", "MERCEDES BENZ 6X2 2548"],
+      ["6SF2816", "MERCEDES BENZ 6X2 2548"],
+      ["6SD9730", "MERCEDES BENZ 6X2 2548"],
+      ["6SB4912", "MERCEDES BENZ 6X2 2548"],
+      ["5SZ6267", "MERCEDES BENZ 6X2 2548"],
+      ["5SX2792", "MERCEDES BENZ 6X2 2548"],
+      ["5SX2791", "MERCEDES BENZ 6X2 2548"],
+      ["5ST4014", "MERCEDES BENZ 6X2 2548"],
+      ["5ST3451", "MERCEDES BENZ 6X2 2548"],
+      ["7SP0629", "VOLVO FH 460 HP 6x2R"],
+      ["7SL4867", "VOLVO FH 460 HP 6x2R"],
+      ["7SL4048", "VOLVO FH 460 HP 6x2R"],
+      ["7SL4025", "VOLVO FH 460 HP 6x2R"],
+      ["7SL4023", "VOLVO FH 460 HP 6x2R"],
+      ["7SJ2688", "VOLVO FH 460 HP 6x2R"],
+      ["7SJ2306", "VOLVO FH 460 HP 6x2R"],
+      ["7SJ2285", "VOLVO FH 460 HP 6x2R"],
+      ["7SJ2243", "VOLVO FH 460 HP 6x2R"],
+      ["7SJ2073", "VOLVO FH 460 HP 6x2R"],
+      ["7SF3454", "VOLVO FH 460 HP 6x2R"],
+      ["7SF3395", "VOLVO FH 460 HP 6x2R"],
+      ["7SF3390", "VOLVO FH 460 HP 6x2R"],
+      ["7SF3128", "VOLVO FH 460 HP 6x2R"],
+      ["7SF3121", "VOLVO FH 460 HP 6x2R"],
+      ["7SF3115", "VOLVO FH 460 HP 6x2R"],
+      ["7SF3105", "VOLVO FH 460 HP 6x2R"],
+      ["7SF2813", "VOLVO FH 460 HP 6x2R"],
+      ["7SD8437", "VOLVO FH 460 HP 6x2R"],
+      ["7SD8432", "VOLVO FH 460 HP 6x2R"],
+      ["7SD8144", "VOLVO FH 460 HP 6x2R"],
+      ["7SB3298", "VOLVO FH 460 HP 6x2R"],
+      ["7SB3279", "VOLVO FH 460 HP 6x2R"],
+      ["6SZ5623", "VOLVO FH 460 HP 6x2R"],
+      ["6SZ5601", "VOLVO FH 460 HP 6x2R"],
+      ["6SZ5600", "VOLVO FH 460 HP 6x2R"],
+      ["6SZ5595", "VOLVO FH 460 HP 6x2R"],
+      ["6SR5135", "VOLVO FH 460 HP 6x2R"],
+      ["6SF8905", "VOLVO FH 460 HP 6x2R"],
+      ["6SF8279", "VOLVO FH 460 HP 6x2R"],
+      ["6SF8245", "VOLVO FH 460 HP 6x2R"],
+      ["6SF8243", "VOLVO FH 460 HP 6x2R"],
+      ["6SD9510", "MAN TGX 26.470 6x2 2LL"],
+      ["6SD9262", "MAN TGX 26.470 6x2 2LL"],
+      ["6SC5676", "MAN TGX 26.470 6x2 2LL"],
+      ["6SC5322", "MAN TGX 26.470 6x2 2LL"],
+      ["6SC5310", "MAN TGX 26.470 6x2 2LL"],
+      ["6SC5279", "VOLVO FH 460 HP 6x2R"],
+      ["5SY5895", "VOLVO FH 460 HP 6x2R"],
+      ["5SY5894", "VOLVO FH 460 HP 6x2R"],
+      ["5SY5893", "VOLVO FH 460 HP 6x2R"],
+      ["5ST3421", "Scania R450 6x2"],
+      ["5SP8262", "Scania R450 6x2"],
+      ["5SP8258", "Scania R450 6x2"],
+      ["5SP5298", "Scania R450 6x2"],
+      ["5SP4758", "Scania R450 6x2"],
+      ["5SJ4892", "VOLVO FH 460 HP 6x2R"],
+      ["5SJ4832", "VOLVO FH 460 HP 6x2R"],
+      ["5SJ4457", "VOLVO FH 460 HP 6x2R"],
+      ["5SJ4456", "VOLVO FH 460 HP 6x2R"],
+      ["5SJ3696", "VOLVO FH 460 HP 6x2R"],
+      ["5SA3555", "VOLVO FH 460 HP 6x2R"],
+      ["6SC5124", "VOLVO FH 460 HP 6x2R"],
+      ["5SL2583", "VOLVO FH 460 HP 6x2R"],
+      ["5SL1763", "VOLVO FH 460 HP 6x2R"],
+      ["5SJ5482", "VOLVO FH 460 HP 6x2R"],
+      ["7SP0622", "VOLVO FH 460 HP 6x2R"],
+      ["7SF3473", "VOLVO FH 460 HP 6x2R Lowdeck"]
+    ];
+
+    const STREDISKO_220_PRIVESY = [
+      ["7SR2384", "PŘÍVĚS KRONE ZZ"],
+      ["7SR2381", "PŘÍVĚS KRONE ZZ"],
+      ["7SI8963", "PŘÍVĚS KRONE ZZ"],
+      ["7SI8962", "PŘÍVĚS KRONE ZZ"],
+      ["7SI8936", "PŘÍVĚS KRONE ZZ"],
+      ["7SI8935", "PŘÍVĚS KRONE ZZ"],
+      ["7SI8934", "PŘÍVĚS KRONE ZZ"],
+      ["7SA4902", "PŘÍVĚS KRONE ZZ"],
+      ["6SY3468", "PŘÍVĚS KRONE ZZ"],
+      ["6SY3466", "PŘÍVĚS KRONE ZZ"],
+      ["6SV0866", "PŘÍVĚS KRONE ZZ"],
+      ["6SF0573", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["6SF0566", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["6SF0552", "PŘÍVĚS SCHWARZMÜLLER Z2 Lowdeck"],
+      ["6SF0551", "PŘÍVĚS SCHWARZMÜLLER Z2 Lowdeck"],
+      ["6SF0549", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["6SF0548", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["6SF0547", "PŘÍVĚS SCHWARZMÜLLER Z2 Lowdeck"],
+      ["6SE9442", "PŘÍVĚS SCHWARZMÜLLER Z2 Lowdeck"],
+      ["5SV2446", "PŘÍVĚS SCHWARZMÜLLER Z2 Lowdeck"],
+      ["5SV2431", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["5SV2367", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["5SV2366", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["5ST7113", "PŘÍVĚS KRONE ZZ"],
+      ["5SN7719", "PŘÍVĚS KRONE ZZ"],
+      ["5SN7718", "PŘÍVĚS KRONE ZZ"],
+      ["5SN7686", "PŘÍVĚS SCHWARZMÜLLER Z2 Lowdeck"],
+      ["5SL2201", "PŘÍVĚS KRONE ZZ"],
+      ["5SL2199", "PŘÍVĚS KRONE ZZ"],
+      ["5SL2176", "PŘÍVĚS KRONE ZZ"],
+      ["5SL2175", "PŘÍVĚS KRONE ZZ"],
+      ["5SJ7344", "PŘÍVĚS KRONE ZZ"],
+      ["5SJ7343", "PŘÍVĚS KRONE ZZ"],
+      ["5SJ7341", "PŘÍVĚS KRONE ZZ"],
+      ["5SJ7328", "PŘÍVĚS KRONE ZZ"],
+      ["5SJ7286", "PŘÍVĚS KRONE ZZ"],
+      ["5SJ7285", "PŘÍVĚS KRONE ZZ"],
+      ["5SJ7284", "PŘÍVĚS KRONE ZZ"],
+      ["5SJ7283", "PŘÍVĚS KRONE ZZ"],
+      ["5SJ5619", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["5SJ5571", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["5SJ5568", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["5SJ5567", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["5SD6214", "PŘÍVĚS KRONE ZZ"],
+      ["5SD6213", "PŘÍVĚS KRONE ZZ"],
+      ["5SC2363", "PŘÍVĚS KRONE ZZ"],
+      ["4SU9906", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["4SU9905", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["4SU9870", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["4SU4995", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["4SU4985", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["4SP8426", "PŘÍVĚS KRONE ZZ"],
+      ["4SP8425", "PŘÍVĚS KRONE ZZ"],
+      ["4SP8412", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["4SN3551", "PŘÍVĚS KRONE ZZ"],
+      ["4SN3550", "PŘÍVĚS KRONE ZZ"],
+      ["4SN3489", "PŘÍVĚS KRONE ZZ"],
+      ["4SL5895", "PŘÍVĚS KRONE ZZ"],
+      ["4SL5886", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["4SL0791", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["4SL0622", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["4SL0621", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["4SL0134", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["4SL0086", "PŘÍVĚS KRONE ZZ"],
+      ["4SL0075", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["4SL0074", "PŘÍVĚS SCHWARZMÜLLER Z2"],
+      ["7SI9048", "PŘÍVĚS KRONE ZZ LowDeck"]
+    ];
+
+    function buildCenter220SeedData() {
+      const combined = [
+        ...STREDISKO_220_AUTA.map(([spz, typ]) => ({ spz, typ, skupina: "Skupina 1: WB" })),
+        ...STREDISKO_220_PRIVESY.map(([spz, typ]) => ({ spz, typ, skupina: "Skupina 1: PŘÍVĚS" }))
+      ];
+
+      const kontrola = combined.map((entry, idx) => {
+        const isFirst220 = entry.spz === "6SH2610";
+        return {
+          id: `K220_${String(idx + 1).padStart(3, "0")}_${slugifySpz(entry.spz)}`,
+          spz: normalizeSpz(entry.spz),
+          stav: isFirst220 ? "Dokončeno" : "Nezahájeno",
+          stk: "",
+          datumKontroly: isFirst220 ? "2026-11-19" : "",
+          pristiKontrola: "",
+          zavada: "",
+          poskozeni: "",
+          motohodiny: "",
+          frc: "",
+          kalibrace: "",
+          stavPneu: `${entry.typ} (${entry.skupina})`,
+          tlakPneu: isFirst220 ? "OK (8.5 / 7.5 bar)" : "",
+          zapsal: isFirst220 ? "Šíma" : "Středisko 220"
+        };
+      });
+
+      return { kontrola, tankovani: [] };
+    }
+
+    const WHEEL_POSITIONS = [
+      "1. náprava – Levá strana",
+      "1. náprava – Pravá strana",
+      "2. náprava – Levá strana",
+      "2. náprava – Pravá strana",
+      "3. náprava – Levá strana",
+      "3. náprava – Pravá strana",
+      "Rezervní kolo"
+    ];
+
+    const CHECKED_ITEM_IDS = [
+      "cl-spz", "cl-technik", "cl-datum-prohlidky", "cl-pristi-servis", "cl-agregat-typ", "cl-mth", "cl-palivo",
+      "cl-tlak-pneu", "cl-kotouce", "cl-vzduch", "cl-mechy", "cl-vnitrni-plast", "cl-vnejsi-plast",
+      "cl-agregat-vnitrni", "cl-tesneni-sbs", "cl-vule-panty", "cl-prepažka", "cl-datalogger",
+      "cl-kalibrace-datum", "cl-frc-stav", "cl-frc-datum", "cl-tiskarna", "cl-hadice-kabely", "cl-klic-kameny",
+      "cl-rozperne-stav", "cl-rozperne-pocet", "cl-rozperne-doplneno",
+      "cl-hasic1-stav", "cl-hasic1-revize", "cl-hasic2-stav", "cl-hasic2-revize",
+      "cl-lekarnicka-stav", "cl-lekarnicka-exp",
+      "cl-kliny-pocet", "cl-znaceni-stav", "cl-zelena-karta-stav", "cl-zelena-karta-platnost",
+      "cl-orv-stav", "cl-stk-datum", "cl-ew-stav", "cl-ew-platnost",
+      "cl-shell-stav", "cl-shell-platnost", "cl-q8-stav", "cl-q8-platnost", "cl-cepro-stav",
+      "cl-cepro-platnost", "cl-palety-stav", "cl-palety-chybi", "cl-vyhodnoceni"
+    ];
+
+    const CHECKED_ITEM_KEYS = [
+      "spz", "technik", "datumProhlidky", "pristiServis", "agregatTyp", "mth", "palivo",
+      "tlakPneu", "kotouce", "vzduch", "mechy", "vnitrniPlast", "vnejsiPlast",
+      "agregatVnitrni", "tesneniSbs", "vulePanty", "prepazka", "datalogger",
+      "kalibraceDatum", "frcStav", "frcDatum", "tiskarna", "hadiceKabely", "klicKameny",
+      "rozperneStav", "rozpernePocet", "rozperneDoplneno",
+      "hasic1Stav", "hasic1Revize", "hasic2Stav", "hasic2Revize",
+      "lekarnickaStav", "lekarnickaExp",
+      "klinyPocet", "znaceniStav", "zelenaKartaStav", "zelenaKartaPlatnost",
+      "orvStav", "stkDatum", "ewStav", "ewPlatnost",
+      "shellStav", "shellPlatnost", "q8Stav", "q8Platnost", "ceproStav",
+      "ceproPlatnost", "paletyStav", "paletyChybi", "vyhodnoceni"
+    ];
+
+    const savedCenter = localStorage.getItem("friga230_active_center");
+    const initialCenter = savedCenter === "STREDISKO_220" ? "STREDISKO_220" : "STREDISKO_230";
+
+    const state = {
+      activeCenter: initialCenter,
+      activeTab: "kontrola",
+      currentUser: localStorage.getItem("friga230_technik_name") || "",
+      authUser: null,
+      userRole: "user",
+      userAccounts: JSON.parse(localStorage.getItem(USER_ACCOUNTS_STORAGE_KEY) || "[]"),
+      kontrola: [],
+      tankovani: [],
+      checklists: [],
+      archivedChecklists: [],
+      spzList: [],
+      calendarTasks: [],
+      calViewYear: new Date().getFullYear(),
+      calViewMonth: new Date().getMonth(),
+      calSelectedDate: "",
+      reminderHorizon: Number(localStorage.getItem("friga230_reminder_horizon") || 30),
+      remindersCollapsed: false,
+      ready: false,
+      cloudOnline: false,
+      pendingDeleteAction: null,
+      inspectedSpz: null
+    };
+
+    let auth = null;
+    let db = null;
+    let activeDocRef = null;
+    let unsubscribeSnapshot = null;
+
+    function getCurrentCenterConfig() {
+      return CENTERS[state.activeCenter] || CENTERS.STREDISKO_230;
+    }
+
+    function updateCenterHeaderUi() {
+      const cfg = getCurrentCenterConfig();
+      const is220 = state.activeCenter === "STREDISKO_220";
+
+      document.body.classList.toggle("center-220-bg", is220);
+
+      document.getElementById("center-badge-code").textContent = cfg.badge;
+      document.getElementById("app-header-title").textContent = cfg.title;
+      document.getElementById("app-header-subtitle").textContent = cfg.subtitle;
+
+      document.getElementById("check-center-STREDISKO_230").classList.toggle("hidden", is220);
+      document.getElementById("check-center-STREDISKO_220").classList.toggle("hidden", !is220);
+
+      const tankTabBtn = document.getElementById("tab-tankovani");
+      const tankViewSec = document.getElementById("view-tankovani");
+      if (tankTabBtn) tankTabBtn.classList.toggle("hidden", is220);
+      if (is220 && state.activeTab === "tankovani") {
+        state.activeTab = "kontrola";
+        if (tankViewSec) tankViewSec.classList.add("hidden");
+        document.getElementById("view-kontrola").classList.remove("hidden");
+      }
+
+      const kpiGrid = document.getElementById("kontrola-kpi-grid");
+      if (kpiGrid) {
+        kpiGrid.className = is220
+          ? "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"
+          : "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4";
+      }
+      const kpiFrcCard = document.getElementById("kpi-card-frc");
+      if (kpiFrcCard) kpiFrcCard.classList.toggle("hidden", is220);
+      const filterFrcOpt = document.getElementById("filter-opt-frc");
+      if (filterFrcOpt) {
+        filterFrcOpt.classList.toggle("hidden", is220);
+        if (is220 && document.getElementById("filter-hlidani").value === "FRC") {
+          document.getElementById("filter-hlidani").value = "ALL";
+        }
+      }
+
+      const thFrc = document.getElementById("th-frc");
+      const thKal = document.getElementById("th-kalibrace");
+      const thMthPneu = document.getElementById("th-mth-pneu");
+      if (thFrc) thFrc.classList.toggle("hidden", is220);
+      if (thKal) thKal.classList.toggle("hidden", is220);
+      if (thMthPneu) thMthPneu.textContent = is220 ? "Typ" : "MTH / Pneu";
+
+      const wrapEditFrc = document.getElementById("wrap-edit-k-frc");
+      const wrapEditKal = document.getElementById("wrap-edit-k-kalibrace");
+      const wrapEditMth = document.getElementById("wrap-edit-k-mth");
+      const wrapEditTlak = document.getElementById("wrap-edit-k-tlak-pneu");
+      const lblEditStavPneu = document.getElementById("lbl-edit-k-stav-pneu");
+      if (wrapEditFrc) wrapEditFrc.classList.toggle("hidden", is220);
+      if (wrapEditKal) wrapEditKal.classList.toggle("hidden", is220);
+      if (wrapEditMth) wrapEditMth.classList.toggle("hidden", is220);
+      if (wrapEditTlak) wrapEditTlak.classList.toggle("hidden", is220);
+      if (lblEditStavPneu) lblEditStavPneu.textContent = is220 ? "Typ vozidla / soupravy" : "Stav pneumatik / typ";
+
+      const toggleEl = (id, hide) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", hide);
+      };
+
+      toggleEl("wrap-cl-prepazka-stav", is220);
+      toggleEl("wrap-cl-prepazka-pozn", is220);
+      toggleEl("wrap-cl-datalogger", is220);
+      toggleEl("wrap-cl-kalibrace", is220);
+      toggleEl("wrap-cl-frc-stav", is220);
+      toggleEl("wrap-cl-frc-datum", is220);
+      toggleEl("wrap-cl-tiskarna", is220);
+      toggleEl("wrap-cl-tiskarna-pozn", is220);
+
+      toggleEl("wrap-cl-hadice-kabely", !is220);
+      toggleEl("wrap-cl-hadice-kabely-pozn", !is220);
+      toggleEl("wrap-cl-klic-kameny", !is220);
+      toggleEl("wrap-cl-klic-kameny-pozn", !is220);
+
+      if (is220) {
+        document.getElementById("reminders-subtitle").textContent =
+          "Automaticky hlídá STK, příští kontroly, termíny prohlídek i nahlášené závady v plánovacím kalendáři.";
+        document.getElementById("cal-form-title").textContent =
+          "Plánovací kalendář (Středisko 220) – Zapsat závadu / úkol";
+        document.getElementById("checklist-form-title").textContent = "Checklist vozidla a přípojného vozidla – Středisko 220 (weksly / brejky)";
+        document.getElementById("checklist-form-subtitle").textContent =
+          "Protokol pro soupravy wekslů / brejků Střediska 220 (doklady, výbava, nápravy a pneu, stav vozidla a vleku, vyhodnocení, technik a podpis).";
+
+        document.getElementById("lbl-cl-agregat-typ").textContent = "Značka / typ vozidla nebo přívěsu";
+        document.getElementById("lbl-cl-mth").textContent = "Stav km (tachometr)";
+        document.getElementById("cl-mth").placeholder = "např. 485200";
+
+        document.getElementById("sec-a-heading").textContent =
+          "A. Nápravy, hloubka dezénu, tlak pneu a brzdy (vozidlo / přívěs)";
+        document.getElementById("sec-b-heading").textContent =
+          "B. Technický stav vozidla / přípojného vozidla, oje a nástavby (weksl)";
+        document.getElementById("lbl-vnitrni-plast").textContent = "Ložná plocha / podlaha / vodicí lišty";
+        document.getElementById("lbl-vnitrni-plast-popis").textContent = "Popis poškození (ložná plocha / podlaha)";
+        document.getElementById("lbl-vnejsi-plast").textContent = "Rám podvozku / bočnice / karoserie";
+        document.getElementById("lbl-vnejsi-plast-popis").textContent = "Popis poškození (rám / karoserie)";
+        document.getElementById("lbl-agregat-vnitrni").textContent = "Stav oje / závěsu / nástavby (brejk)";
+        document.getElementById("lbl-agregat-vnitrni-popis").textContent = "Popis (oje / závěs / nástavba)";
+        document.getElementById("lbl-tesneni-sbs").textContent = "Zajištění kontejneru (twistlocky / čepy)";
+        document.getElementById("lbl-tesneni-sbs-popis").textContent = "Popis (twistlocky / zajišťovací čepy)";
+        document.getElementById("lbl-vule-panty").textContent = "Vůle v závěsu / pantech / zámcích";
+        document.getElementById("lbl-vule-panty-pozn").textContent = "Poznámka k vůli v závěsu / zámcích";
+
+        document.getElementById("sec-c-heading").textContent =
+          "C. Doklady vozidla, povinná a doplňková výbava, revize a palety";
+        document.getElementById("lbl-rozperne-stav").textContent = "Kurty (stav)";
+        document.getElementById("lbl-rozperne-pozn").textContent = "Poznámka ke kurtám";
+      } else {
+        document.getElementById("reminders-subtitle").textContent =
+          "Automaticky hlídá STK, příští kontroly, FRC certifikáty, kalibrace, prohlídky i nahlášené závady v plánovacím kalendáři.";
+        document.getElementById("cal-form-title").textContent =
+          "Plánovací kalendář (Středisko 230) – Zapsat závadu / úkol";
+        document.getElementById("checklist-form-title").textContent = "Rychlý přepis propiskového checklistu – Středisko 230";
+        document.getElementById("checklist-form-subtitle").textContent =
+          "Vyplňte údaje z protokolu. Po uložení se stránka automaticky vyčistí pro další zápis.";
+
+        document.getElementById("lbl-cl-agregat-typ").textContent = "Typ agregátu";
+        document.getElementById("lbl-cl-mth").textContent = "Motohodiny Diesel MTH";
+        document.getElementById("cl-mth").placeholder = "např. 5240";
+
+        document.getElementById("sec-a-heading").textContent =
+          "A. Měření dezénu, stav pneumatik a brzdové soustavy";
+        document.getElementById("sec-b-heading").textContent =
+          "B. Stav skříně / nástavby, izolace a dělicí přepážka";
+        document.getElementById("lbl-vnitrni-plast").textContent = "Vnitřní plášť a podlaha";
+        document.getElementById("lbl-vnitrni-plast-popis").textContent = "Popis poškození (vnitřní plášť a podlaha)";
+        document.getElementById("lbl-vnejsi-plast").textContent = "Vnější plášť a střecha";
+        document.getElementById("lbl-vnejsi-plast-popis").textContent = "Popis poškození (vnější plášť a střecha)";
+        document.getElementById("lbl-agregat-vnitrni").textContent = "Stav nástavby / agregátu";
+        document.getElementById("lbl-agregat-vnitrni-popis").textContent = "Popis (stav nástavby / agregátu)";
+        document.getElementById("lbl-tesneni-sbs").textContent = "Těsnění vrat a zámky (SBS)";
+        document.getElementById("lbl-tesneni-sbs-popis").textContent = "Popis (těsnění vrat a zámky)";
+        document.getElementById("lbl-vule-panty").textContent = "Vůle v pantech / zámcích";
+        document.getElementById("lbl-vule-panty-pozn").textContent = "Poznámka k vůli v pantech / zámcích";
+
+        document.getElementById("sec-c-heading").textContent =
+          "C. Kontrola příslušenství, termínů a dokladů";
+        document.getElementById("lbl-rozperne-stav").textContent = "Rozpěrné tyče (stav)";
+        document.getElementById("lbl-rozperne-pozn").textContent = "Poznámka k rozpěrným tyčím";
+      }
+
+      ["ew", "shell", "q8", "cepro"].forEach((prefix) => {
+        const sWrap = document.getElementById(`wrap-cl-${prefix}-stav`);
+        const pWrap = document.getElementById(`wrap-cl-${prefix}-platnost`);
+        if (sWrap) sWrap.classList.toggle("hidden", is220);
+        if (pWrap) pWrap.classList.toggle("hidden", is220);
+      });
+
+      updateCompletionUi();
+    }
+
+    function saveUserAccounts() {
+      try {
+        localStorage.setItem(USER_ACCOUNTS_STORAGE_KEY, JSON.stringify(state.userAccounts || []));
+      } catch (err) {
+        console.warn("Nelze uložit profily uživatelů:", err);
+      }
+    }
+
+    function renderUserAccountsModal() {
+      const countEl = document.getElementById("user-accounts-count");
+      const listEl = document.getElementById("user-accounts-list");
+      const accounts = Array.isArray(state.userAccounts) ? state.userAccounts : [];
+      if (countEl) countEl.textContent = String(accounts.length);
+      if (!listEl) return;
+
+      if (accounts.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-4 text-center text-xs text-slate-500">
+            Zatím nebyl vytvořen žádný profil uživatele. Vyplňte formulář výše a přidejte uživatele.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = accounts
+        .map((acc) => {
+          const perms = Array.isArray(acc.centers) ? acc.centers : [];
+          const has230 = perms.includes("STREDISKO_230") || perms.includes("FRIGA_230");
+          const has220 = perms.includes("STREDISKO_220");
+
+          return `
+            <div class="p-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50">
+              <div>
+                <div class="text-sm font-bold text-slate-900">${escapeHtml(acc.name)}</div>
+                <div class="text-xs text-slate-500">${escapeHtml(acc.role || "Technik / Mechanik")}</div>
+                <div class="flex flex-wrap gap-1.5 mt-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${has230 ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-slate-100 text-slate-400 border-slate-200"}">
+                    Středisko 230: ${has230 ? "Povoleno" : "Bez přístupu"}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${has220 ? "bg-blue-50 text-blue-700 border-blue-200" : "bg-slate-100 text-slate-400 border-slate-200"}">
+                    Středisko 220: ${has220 ? "Povoleno" : "Bez přístupu"}
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-use-acc-id="${escapeHtml(acc.id)}"
+                  class="btn-use-account px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-blue-600 text-slate-800 hover:text-white transition cursor-pointer"
+                >
+                  Použít jméno
+                </button>
+                <button
+                  type="button"
+                  data-del-acc-id="${escapeHtml(acc.id)}"
+                  class="btn-delete-account px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white transition cursor-pointer"
+                >
+                  Smazat
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.querySelectorAll(".btn-use-account").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-use-acc-id");
+          const acc = state.userAccounts.find((a) => a.id === id);
+          if (!acc) return;
+          state.currentUser = acc.name;
+          localStorage.setItem("friga230_technik_name", acc.name);
+          document.getElementById("current-user-input").value = acc.name;
+          document.getElementById("cl-technik").value = acc.name;
+          document.getElementById("cal-task-author").value = acc.name;
+          closeUserAccountsModal();
+          showToast(`Aktivní technik nastaven na: ${acc.name}`, "success");
+        });
+      });
+
+      document.querySelectorAll(".btn-delete-account").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-del-acc-id");
+          state.userAccounts = state.userAccounts.filter((a) => a.id !== id);
+          saveUserAccounts();
+          renderUserAccountsModal();
+          showToast("Profil uživatele byl odstraněn.", "info");
+        });
+      });
+    }
+
+    function openUserAccountsModal() {
+      renderUserAccountsModal();
+      const modal = document.getElementById("modal-user-accounts");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("new-acc-name").focus();
+    }
+
+    function closeUserAccountsModal() {
+      const modal = document.getElementById("modal-user-accounts");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Ověření oprávnění bez jakýchkoliv hesel v klientském kódu:
+    // Přihlášený uživatel ve Firebase Auth může provádět akce (případně lze v Firestore v kolekci userProfiles/{uid} nastavit role: "admin").
+    function isAuthenticatedAdmin() {
+      return Boolean(state.authUser && state.authUser.uid);
+    }
+
+    function requireAdminAction(actionDescription, callback) {
+      if (isAuthenticatedAdmin()) {
+        callback();
+      } else {
+        showToast(`Pro akci (${actionDescription}) musíte být přihlášeni.`, "warning");
+      }
+    }
+
+    function escapeHtml(val) {
+      if (val === null || val === undefined) return "";
+      return String(val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeSpz(spz) {
+      return String(spz || "").trim().toUpperCase().replace(/\s+/g, " ");
+    }
+
+    function slugifySpz(spz) {
+      return String(spz || "SPZ")
+        .trim()
+        .toUpperCase()
+        .replace(/[^A-Z0-9]+/g, "_")
+        .replace(/^_+|_+$/g, "") || "SPZ";
+    }
+
+    function getTodayStart() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    function parseFlexibleDate(dateStr) {
+      if (!dateStr || typeof dateStr !== "string") return null;
+      const trimmed = dateStr.trim();
+      const ym = /^(\d{4})-(\d{2})$/.exec(trimmed);
+      if (ym) {
+        const y = Number(ym[1]);
+        const mo = Number(ym[2]);
+        if (mo < 1 || mo > 12) return null;
+        return new Date(y, mo, 0);
+      }
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+      if (!m) return null;
+      const y = Number(m[1]);
+      const mo = Number(m[2]) - 1;
+      const d = Number(m[3]);
+      const dt = new Date(y, mo, d);
+      if (dt.getFullYear() !== y || dt.getMonth() !== mo || dt.getDate() !== d) return null;
+      return dt;
+    }
+
+    function parseIsoDate(isoStr) {
+      return parseFlexibleDate(isoStr);
+    }
+
+    function formatIsoDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDaysToIso(isoStr, days) {
+      const dt = parseFlexibleDate(isoStr);
+      if (!dt) return "";
+      const copy = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + Number(days || 0));
+      return formatIsoDate(copy);
+    }
+
+    function daysUntilIso(dateStr) {
+      const dt = parseFlexibleDate(dateStr);
+      if (!dt) return null;
+      const today = getTodayStart();
+      return Math.round((dt.getTime() - today.getTime()) / 86400000);
+    }
+
+    function formatCzDate(dateStr) {
+      if (!dateStr || typeof dateStr !== "string") return "—";
+      const trimmed = dateStr.trim();
+      const ym = /^(\d{4})-(\d{2})$/.exec(trimmed);
+      if (ym) {
+        return `${Number(ym[2])}/${ym[1]}`;
+      }
+      const dt = parseFlexibleDate(trimmed);
+      if (!dt) return trimmed;
+      return `${dt.getDate()}.${dt.getMonth() + 1}.${dt.getFullYear()}`;
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const styles = {
+        success: "bg-emerald-900 text-emerald-50 border-emerald-700",
+        error: "bg-rose-900 text-rose-50 border-rose-700",
+        warning: "bg-amber-900 text-amber-50 border-amber-700",
+        info: "bg-slate-900 text-slate-50 border-slate-700"
+      };
+
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto border rounded-xl px-4 py-3 text-xs sm:text-sm font-medium shadow-lg transition-all ${styles[type] || styles.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0");
+        setTimeout(() => toast.remove(), 250);
+      }, 3600);
+    }
+
+    function evaluateKontrolaItem(item) {
+      const is220 = state.activeCenter === "STREDISKO_220";
+      const stkDays = daysUntilIso(item.stk);
+      const pristiDays = daysUntilIso(item.pristiKontrola);
+      const frcDays = is220 ? null : daysUntilIso(item.frc);
+      const kalDays = is220 ? null : daysUntilIso(item.kalibrace);
+
+      const candidates = [];
+      if (stkDays !== null) candidates.push({ type: "STK", date: item.stk, days: stkDays });
+      if (pristiDays !== null) candidates.push({ type: "Příští kontrola", date: item.pristiKontrola, days: pristiDays });
+      if (frcDays !== null) candidates.push({ type: "Certifikát FRC", date: item.frc, days: frcDays });
+      if (kalDays !== null) candidates.push({ type: "Kalibrace měřidel", date: item.kalibrace, days: kalDays });
+
+      candidates.sort((a, b) => a.days - b.days);
+      const nearest = candidates[0] || null;
+
+      const hasDefects = Boolean(
+        String(item.zavada || "").trim() ||
+        String(item.poskozeni || "").trim() ||
+        item.stav === "Probíhá" ||
+        (!is220 && item.tlakPneu === "Provést kontrolu")
+      );
+
+      const isProsle = (stkDays !== null && stkDays < 0) || (pristiDays !== null && pristiDays < 0);
+      const isKritickeStk = stkDays !== null && stkDays >= 0 && stkDays <= 30;
+      const isPristi30 = !isProsle && !isKritickeStk && pristiDays !== null && pristiDays >= 0 && pristiDays <= 30;
+      const isFrcBliziSe = !is220 && !isProsle && !isKritickeStk && !isPristi30 && frcDays !== null && frcDays <= 90;
+      const isVPoradku = !isProsle && !isKritickeStk && !isPristi30 && !isFrcBliziSe &&
+        ((stkDays !== null && stkDays > 30) || (pristiDays !== null && pristiDays > 30));
+
+      let badgeText = "BEZ TERMÍNU";
+      let badgeClass = "bg-slate-100 text-slate-600 border-slate-200";
+      let rowClass = "";
+      let rankTier = 4;
+
+      if (isProsle) {
+        badgeText = stkDays !== null && stkDays < 0 ? "PROŠLÁ STK!" : "PROŠLÁ KONTROLA!";
+        badgeClass = "bg-rose-100 text-rose-800 border-rose-300 font-bold";
+        rowClass = "bg-rose-50/30";
+        rankTier = 0;
+      } else if (isKritickeStk) {
+        badgeText = "KRITICKÉ STK (DO 30 D.)";
+        badgeClass = "bg-rose-100 text-rose-700 border-rose-200 font-semibold";
+        rowClass = "bg-rose-50/20";
+        rankTier = 1;
+      } else if (isPristi30) {
+        badgeText = "PŘÍŠTÍ KONTROLA (DO 30 D.)";
+        badgeClass = "bg-amber-100 text-amber-800 border-amber-300 font-semibold";
+        rowClass = "bg-amber-50/20";
+        rankTier = 2;
+      } else if (isFrcBliziSe) {
+        badgeText = "BLÍŽÍ SE FRC CERTIFIKÁT";
+        badgeClass = "bg-blue-100 text-blue-800 border-blue-200 font-semibold";
+        rankTier = 3;
+      } else if (isVPoradku) {
+        badgeText = "V POŘÁDKU (> 30 D.)";
+        badgeClass = "bg-emerald-100 text-emerald-800 border-emerald-200 font-medium";
+        rankTier = 4;
+      } else if (hasDefects) {
+        badgeText = "KONTROLA / ZÁVADA";
+        badgeClass = "bg-amber-50 text-amber-800 border-amber-200 font-medium";
+        rankTier = 4;
+      }
+
+      let stkGuardText = "Bez STK";
+      let stkGuardClass = "text-slate-400";
+      if (stkDays !== null) {
+        if (stkDays < 0) {
+          stkGuardText = `Prošlé o ${Math.abs(stkDays)} dnů`;
+          stkGuardClass = "text-rose-700 font-semibold";
+        } else if (stkDays <= 30) {
+          stkGuardText = `Zbývá ${stkDays} dnů (kritické)`;
+          stkGuardClass = "text-rose-600 font-semibold";
+        } else {
+          stkGuardText = `Zbývá ${stkDays} dnů`;
+          stkGuardClass = "text-emerald-700 font-medium";
+        }
+      }
+
+      return {
+        nearest,
+        hasDefects,
+        isProsle,
+        isKritickeStk,
+        isPristi30,
+        isFrcBliziSe,
+        isVPoradku,
+        badgeText,
+        badgeClass,
+        rowClass,
+        stkGuardText,
+        stkGuardClass,
+        rankTier,
+        daysSortVal: nearest ? nearest.days : 999999,
+        defectPenalty: hasDefects ? 0 : 1
+      };
+    }
+
+    function buildSeedStateForCenter(centerId = state.activeCenter) {
+      if (centerId === "STREDISKO_220") {
+        const s220 = buildCenter220SeedData();
+        const spzMap = new Map();
+        s220.kontrola.forEach((k) => spzMap.set(normalizeSpz(k.spz), { spz: normalizeSpz(k.spz), poznamka: k.stavPneu || "" }));
+        const spzList = Array.from(spzMap.values()).sort((a, b) => a.spz.localeCompare(b.spz, "cs"));
+        return { kontrola: s220.kontrola, tankovani: [], checklists: [], archivedChecklists: [], spzList, calendarTasks: [] };
+      }
+
+      const spzSet = new Set();
+      INITIAL_SEED_DATA.kontrola.forEach((k) => spzSet.add(normalizeSpz(k.spz)));
+      INITIAL_SEED_DATA.tankovani.forEach((t) => spzSet.add(normalizeSpz(t.spz)));
+
+      const spzList = Array.from(spzSet)
+        .sort((a, b) => a.localeCompare(b, "cs"))
+        .map((spz) => ({ spz, poznamka: "" }));
+
+      const kontrola = INITIAL_SEED_DATA.kontrola.map((item, idx) => ({
+        id: `K_${String(idx + 1).padStart(3, "0")}_${slugifySpz(item.spz)}`,
+        ...item,
+        spz: normalizeSpz(item.spz)
+      }));
+
+      const tankovani = INITIAL_SEED_DATA.tankovani.map((item, idx) => ({
+        id: `T_${String(idx + 1).padStart(3, "0")}_${slugifySpz(item.spz)}`,
+        ...item,
+        spz: normalizeSpz(item.spz)
+      }));
+
+      return { kontrola, tankovani, checklists: [], archivedChecklists: [], spzList, calendarTasks: [] };
+    }
+
+    function ensureConsistentFleet() {
+      const is220 = state.activeCenter === "STREDISKO_220";
+      if (!Array.isArray(state.calendarTasks)) state.calendarTasks = [];
+
+      const spzMap = new Map();
+
+      (state.spzList || []).forEach((s) => {
+        const norm = normalizeSpz(s.spz);
+        if (norm) spzMap.set(norm, { spz: norm, poznamka: s.poznamka || "" });
+      });
+
+      (state.kontrola || []).forEach((k) => {
+        const norm = normalizeSpz(k.spz);
+        if (norm && !spzMap.has(norm)) {
+          spzMap.set(norm, { spz: norm, poznamka: k.stavPneu || "" });
+        }
+      });
+
+      if (!is220) {
+        (state.tankovani || []).forEach((t) => {
+          const norm = normalizeSpz(t.spz);
+          if (norm && !spzMap.has(norm)) {
+            spzMap.set(norm, { spz: norm, poznamka: "" });
+          }
+        });
+      }
+
+      state.spzList = Array.from(spzMap.values()).sort((a, b) => a.spz.localeCompare(b.spz, "cs"));
+
+      const kontrolaBySpz = new Map();
+      (state.kontrola || []).forEach((k) => {
+        const norm = normalizeSpz(k.spz);
+        if (norm && !kontrolaBySpz.has(norm)) {
+          kontrolaBySpz.set(norm, {
+            ...k,
+            spz: norm,
+            frc: is220 ? "" : (k.frc || ""),
+            kalibrace: is220 ? "" : (k.kalibrace || "")
+          });
+        }
+      });
+
+      const tankovaniBySpz = new Map();
+      if (!is220) {
+        (state.tankovani || []).forEach((t) => {
+          const norm = normalizeSpz(t.spz);
+          if (norm && !tankovaniBySpz.has(norm)) {
+            tankovaniBySpz.set(norm, { ...t, spz: norm });
+          }
+        });
+      }
+
+      const nowMs = Date.now();
+      state.spzList.forEach((entry, i) => {
+        const norm = entry.spz;
+        if (!kontrolaBySpz.has(norm)) {
+          kontrolaBySpz.set(norm, {
+            id: `K_${nowMs}_${i}_${slugifySpz(norm)}`,
+            spz: norm,
+            stav: "Nezahájeno",
+            stk: "",
+            datumKontroly: "",
+            pristiKontrola: "",
+            zavada: "",
+            poskozeni: "",
+            motohodiny: "",
+            frc: "",
+            kalibrace: "",
+            stavPneu: entry.poznamka || "",
+            tlakPneu: "",
+            zapsal: state.currentUser || "Evidence"
+          });
+        }
+        if (!is220 && !tankovaniBySpz.has(norm)) {
+          tankovaniBySpz.set(norm, {
+            id: `T_${nowMs}_${i}_${slugifySpz(norm)}`,
+            spz: norm,
+            stav: "Nezahájeno",
+            datumKontroly: "",
+            pristiKontrola: "",
+            hladinaPaliva: "",
+            vickaKlice: "",
+            motohodiny: "",
+            zapsal: state.currentUser || "Evidence"
+          });
+        }
+      });
+
+      state.kontrola = Array.from(kontrolaBySpz.values());
+      state.tankovani = is220 ? [] : Array.from(tankovaniBySpz.values());
+    }
+
+    function saveLocalState() {
+      const cfg = getCurrentCenterConfig();
+      try {
+        localStorage.setItem(cfg.localStorageKey, JSON.stringify({
+          kontrola: state.kontrola,
+          tankovani: state.tankovani,
+          checklists: state.checklists,
+          archivedChecklists: state.archivedChecklists,
+          spzList: state.spzList,
+          calendarTasks: state.calendarTasks
+        }));
+      } catch (err) {
+        console.warn("Nelze uložit do localStorage:", err);
+      }
+    }
+
+    function loadLocalState(forceSeed = false) {
+      const cfg = getCurrentCenterConfig();
+      if (!forceSeed) {
+        try {
+          const raw = localStorage.getItem(cfg.localStorageKey);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.kontrola) && parsed.kontrola.length > 0) {
+              state.kontrola = parsed.kontrola;
+              state.tankovani = state.activeCenter === "STREDISKO_220" ? [] : (Array.isArray(parsed.tankovani) ? parsed.tankovani : []);
               state.checklists = Array.isArray(parsed.checklists) ? parsed.checklists : [];
               state.archivedChecklists = Array.isArray(parsed.archivedChecklists) ? parsed.archivedChecklists : [];
               state.spzList = Array.isArray(parsed.spzList) ? parsed.spzList : [];
