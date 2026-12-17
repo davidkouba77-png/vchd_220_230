@@ -1784,7 +1784,19 @@
         </div>
       </div>
     </div>
-</div>
+
+    <div id="modal-confirm-reset" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">Obnovit výchozí CSV data?</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Tato akce přepíše aktuální sdílená data aktuálního střediska výchozími daty. Úpravy provedené týmem budou nahrazeny.
+        </p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancel-reset-seed" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Zrušit</button>
+          <button id="confirm-reset-seed" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">Ano, obnovit výchozí data</button>
+        </div>
+      </div>
+    </div>
 
   </div>
 
@@ -2931,7 +2943,6 @@
       updateCenterHeaderUi();
       loadLocalState(false);
       state.ready = true;
-      updateAdminUiBadge();
       renderUserAccountsModal();
       renderAll();
 
@@ -4931,27 +4942,7 @@
 
       // Export & Reset
       document.getElementById("btn-export-csv").addEventListener("click", exportAllCsv);
-      document.getElementById("btn-reset-seed").addEventListener("click", () => {
-        requireAdminAction("obnovení výchozích CSV dat", () => {
-          const modal = document.getElementById("modal-confirm-reset");
-          modal.classList.remove("hidden");
-          modal.classList.add("flex");
-        });
-      });
-      document.getElementById("cancel-reset-seed").addEventListener("click", () => {
-        const modal = document.getElementById("modal-confirm-reset");
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-      });
-      document.getElementById("confirm-reset-seed").addEventListener("click", async () => {
-        const modal = document.getElementById("modal-confirm-reset");
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-        loadLocalState(true);
-        await persistAllState(`Výchozí data pro ${getCurrentCenterConfig().title} byla obnovena.`);
-      });
-
-      // Filtry
+// Filtry
       document.getElementById("search-spz-kontrola").addEventListener("input", renderKontrolaView);
       document.getElementById("filter-hlidani").addEventListener("change", renderKontrolaView);
       document.getElementById("search-spz-tankovani").addEventListener("input", renderTankovaniView);
