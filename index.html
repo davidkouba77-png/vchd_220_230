@@ -200,7 +200,7 @@
                 >
                   <div>
                     <div class="text-sm font-bold text-slate-900">Středisko 220</div>
-                    <div class="text-xs text-slate-500">220-Doprava WB Kladno · Soupravy wekslů</div>
+                    <div class="text-xs text-slate-500">220-Doprava WB Kladno · Soupravy WB</div>
                   </div>
                   <span id="check-center-STREDISKO_220" class="hidden text-xs font-bold text-blue-600">Aktivní</span>
                 </button>
@@ -283,15 +283,7 @@
             >
               Export CSV
             </button>
-
-            <button
-              id="btn-reset-seed"
-              type="button"
-              class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-800/70 transition cursor-pointer"
-            >
-              Obnovit výchozí CSV data
-            </button>
-          </div>
+            </div>
         </div>
 
         <!-- Hlavní záložky -->
@@ -773,7 +765,7 @@
                   id="cl-technik"
                   type="text"
                   required
-                  placeholder="Kdo prohlídku provedl"
+                  placeholder="Vyplňte své jméno (technik / mechanik)"
                   class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
@@ -1792,19 +1784,7 @@
         </div>
       </div>
     </div>
-
-    <div id="modal-confirm-reset" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
-      <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">Obnovit výchozí CSV data?</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Tato akce přepíše aktuální sdílená data aktuálního střediska výchozími daty. Úpravy provedené týmem budou nahrazeny.
-        </p>
-        <div class="flex justify-end gap-2 pt-2">
-          <button id="cancel-reset-seed" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Zrušit</button>
-          <button id="confirm-reset-seed" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">Ano, obnovit výchozí data</button>
-        </div>
-      </div>
-    </div>
+</div>
 
   </div>
 
@@ -1851,7 +1831,7 @@
       STREDISKO_220: {
         id: "STREDISKO_220",
         badge: "220",
-        title: "Středisko 220 – 220-Doprava WB Kladno (Weksly / Brejky)",
+        title: "Středisko 220 – 220-Doprava WB Kladno (WB / Brejky)",
         subtitle: "Kliknutím na odznak 220 přepnete zpět na Středisko 230",
         firestoreDocId: "stredisko-220",
         localStorageKey: "friga230_stredisko_220_state_v2"
@@ -2273,9 +2253,9 @@
           "Automaticky hlídá STK, příští kontroly, termíny prohlídek i nahlášené závady v plánovacím kalendáři.";
         document.getElementById("cal-form-title").textContent =
           "Plánovací kalendář (Středisko 220) – Zapsat závadu / úkol";
-        document.getElementById("checklist-form-title").textContent = "Checklist vozidla a přípojného vozidla – Středisko 220 (weksly / brejky)";
+        document.getElementById("checklist-form-title").textContent = "Checklist vozidla a přípojného vozidla – Středisko 220 (WB / brejky)";
         document.getElementById("checklist-form-subtitle").textContent =
-          "Protokol pro soupravy wekslů / brejků Střediska 220 (doklady, výbava, nápravy a pneu, stav vozidla a vleku, vyhodnocení, technik a podpis).";
+          "Protokol pro soupravy WB / brejků Střediska 220 (doklady, výbava, nápravy a pneu, stav vozidla a vleku, vyhodnocení, technik a podpis).";
 
         document.getElementById("lbl-cl-agregat-typ").textContent = "Značka / typ vozidla nebo přívěsu";
         document.getElementById("lbl-cl-mth").textContent = "Stav km (tachometr)";
@@ -2284,12 +2264,12 @@
         document.getElementById("sec-a-heading").textContent =
           "A. Nápravy, hloubka dezénu, tlak pneu a brzdy (vozidlo / přívěs)";
         document.getElementById("sec-b-heading").textContent =
-          "B. Technický stav vozidla / přípojného vozidla, oje a nástavby (weksl)";
+          "B. Technický stav vozidla / přípojného vozidla, oje a nástavby (WB)";
         document.getElementById("lbl-vnitrni-plast").textContent = "Ložná plocha / podlaha / vodicí lišty";
         document.getElementById("lbl-vnitrni-plast-popis").textContent = "Popis poškození (ložná plocha / podlaha)";
         document.getElementById("lbl-vnejsi-plast").textContent = "Rám podvozku / bočnice / karoserie";
         document.getElementById("lbl-vnejsi-plast-popis").textContent = "Popis poškození (rám / karoserie)";
-        document.getElementById("lbl-agregat-vnitrni").textContent = "Stav oje / závěsu / nástavby (brejk)";
+        document.getElementById("lbl-agregat-vnitrni").textContent = "Stav oje / závěsu / nástavby (WB)";
         document.getElementById("lbl-agregat-vnitrni-popis").textContent = "Popis (oje / závěs / nástavba)";
         document.getElementById("lbl-tesneni-sbs").textContent = "Zajištění kontejneru (twistlocky / čepy)";
         document.getElementById("lbl-tesneni-sbs-popis").textContent = "Popis (twistlocky / zajišťovací čepy)";
@@ -2453,33 +2433,6 @@
     // Přihlášený uživatel ve Firebase Auth může provádět akce (případně lze v Firestore v kolekci userProfiles/{uid} nastavit role: "admin").
     function isAuthenticatedAdmin() {
       return Boolean(state.authUser && state.authUser.uid);
-    }
-
-    async function loadCurrentUserProfile(user) {
-      state.userRole = "user";
-      if (!user || !user.uid || !db) return;
-      try {
-        const profileSnap = await getDoc(doc(db, "userProfiles", user.uid));
-        if (profileSnap.exists()) {
-          const pData = profileSnap.data() || {};
-          if (pData.role) state.userRole = String(pData.role);
-          if (pData.displayName && !state.currentUser) {
-            state.currentUser = String(pData.displayName);
-            localStorage.setItem("friga230_technik_name", state.currentUser);
-            const uInp = document.getElementById("current-user-input");
-            if (uInp) uInp.value = state.currentUser;
-          }
-          if (Array.isArray(pData.centers) && pData.centers.length > 0) {
-            const normalizedCenters = pData.centers.map((c) => (c === "FRIGA_230" ? "STREDISKO_230" : c));
-            if (!normalizedCenters.includes(state.activeCenter) && CENTERS[normalizedCenters[0]]) {
-              state.activeCenter = normalizedCenters[0];
-              localStorage.setItem("friga230_active_center", state.activeCenter);
-            }
-          }
-        }
-      } catch (err) {
-        console.warn("Profil uživatele ve Firestore nebyl načten:", err);
-      }
     }
 
     function requireAdminAction(actionDescription, callback) {
@@ -2972,6 +2925,31 @@
       renderAll();
       subscribeActiveCenterCloud();
       showToast(`Přepnuto na: ${getCurrentCenterConfig().title}`, "info");
+    }
+
+    async function initFirebaseAndListeners() {
+      updateCenterHeaderUi();
+      loadLocalState(false);
+      state.ready = true;
+      updateAdminUiBadge();
+      renderUserAccountsModal();
+      renderAll();
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        setSyncStatus("syncing", "Přihlašování...");
+        await signInAnonymously(auth);
+        state.cloudOnline = true;
+        subscribeActiveCenterCloud();
+      } catch (err) {
+        console.error("Chyba inicializace Firebase:", err);
+        state.cloudOnline = false;
+        setSyncStatus("local", "Uloženo v prohlížeči");
+        triggerInitialReminderNotification();
+      }
     }
 
     function computeFormCompletion() {
@@ -3572,7 +3550,7 @@
             <td class="border border-slate-400 px-2.5 py-1.5 text-slate-700"><strong>Popis poškození:</strong> ${escapeHtml(vm.vnejsiPlastPopis || "—")}</td>
           </tr>
           <tr>
-            <td class="border border-slate-400 px-2.5 py-1.5 font-semibold">Stav oje / závěsu / nástavby (brejk):</td>
+            <td class="border border-slate-400 px-2.5 py-1.5 font-semibold">Stav oje / závěsu / nástavby (WB):</td>
             <td class="border border-slate-400 px-2.5 py-1.5 font-medium">${escapeHtml(vm.agregatVnitrni || "☐ OK ☐ Poškozeno")}</td>
             <td class="border border-slate-400 px-2.5 py-1.5 text-slate-700"><strong>Popis:</strong> ${escapeHtml(vm.agregatVnitrniPopis || "—")}</td>
           </tr>
@@ -3674,7 +3652,7 @@
           <div class="flex flex-wrap items-start justify-between gap-2 border-b-2 border-slate-900 pb-2">
             <div>
               <h1 class="text-base font-extrabold uppercase tracking-wide">
-                ${escapeHtml(is220 ? "CHECKLIST VOZIDLA / PŘÍPOJNÉHO VOZIDLA – STŘEDISKO 220 (WEKSLY / BREJKY)" : "CHECKLIST NÁVĚSU – STŘEDISKO 230")}
+                ${escapeHtml(is220 ? "CHECKLIST VOZIDLA / PŘÍPOJNÉHO VOZIDLA – STŘEDISKO 220 (WB / BREJKY)" : "CHECKLIST NÁVĚSU – STŘEDISKO 230")}
               </h1>
               <p class="text-[10px] text-slate-600 mt-0.5">${escapeHtml(vm.source || "")}</p>
             </div>
@@ -3756,7 +3734,7 @@
 
           <div>
             <h2 class="bg-slate-800 text-white px-2.5 py-1 font-bold uppercase text-[10px] tracking-wider">
-              ${is220 ? "B. Technický stav vozidla / přípojného vozidla, oje a nástavby (weksl)" : "B. Stav skříně / nástavby, izolace a dělicí přepážka"}
+              ${is220 ? "B. Technický stav vozidla / přípojného vozidla, oje a nástavby (WB)" : "B. Stav skříně / nástavby, izolace a dělicí přepážka"}
             </h2>
             <table class="w-full border-collapse border border-slate-400">
               <tbody>
@@ -5357,12 +5335,11 @@
         }
       });
 
-      onAuthStateChanged(auth, async (user) => {
+      onAuthStateChanged(auth, (user) => {
         state.authUser = user || null;
         if (user) {
           state.cloudOnline = true;
           showAppShell(user);
-          await loadCurrentUserProfile(user);
           updateCenterHeaderUi();
           loadLocalState(false);
           state.ready = true;
@@ -5370,7 +5347,6 @@
           renderAll();
           subscribeActiveCenterCloud();
         } else {
-          state.userRole = "user";
           state.cloudOnline = false;
           if (typeof unsubscribeSnapshot === "function") {
             unsubscribeSnapshot();
