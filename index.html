@@ -4803,8 +4803,8 @@
         });
       }
 
-      document.getElementById("btn-user-accounts").addEventListener("click", openUserAccountsModal);
-      document.getElementById("close-modal-user-accounts").addEventListener("click", closeUserAccountsModal);
+      document.getElementById("btn-user-accounts")?.addEventListener("click", openUserAccountsModal);
+      document.getElementById("close-modal-user-accounts")?.addEventListener("click", closeUserAccountsModal);
 
       document.getElementById("form-create-user-account").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -4851,54 +4851,14 @@
         updateCompletionUi();
       });
 
-      const bindSafe = (id, eventName, handler) => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener(eventName, handler);
-      };
+      // Starší modál pro admin login už v HTML není (přihlášení řeší Firebase Auth).
 
-      bindSafe("btn-admin-auth", "click", () => {
-        if (typeof isAdminLoggedIn === "function" && isAdminLoggedIn()) {
-          state.adminSession = null;
-          sessionStorage.removeItem("friga230_admin_session");
-          if (typeof updateAdminUiBadge === "function") updateAdminUiBadge();
-          showToast("Správce byl odhlášen.", "info");
-        } else if (typeof openAdminLoginModal === "function") {
-          openAdminLoginModal();
-        }
-      });
-
-      bindSafe("close-modal-admin-login", "click", () => {
-        if (typeof closeAdminLoginModal === "function") closeAdminLoginModal();
-      });
-      bindSafe("cancel-modal-admin-login", "click", () => {
-        if (typeof closeAdminLoginModal === "function") closeAdminLoginModal();
-      });
-
-      bindSafe("form-admin-login", "submit", (e) => {
-        e.preventDefault();
-        const u = (document.getElementById("admin-username-input")?.value || "").trim();
-        const p = (document.getElementById("admin-password-input")?.value || "").trim();
-        const creds = typeof ADMIN_CREDENTIALS !== "undefined" ? ADMIN_CREDENTIALS : null;
-
-        if (creds && u.toLowerCase() === String(creds.username || "").toLowerCase() && p === String(creds.passwordHash || "")) {
-          state.adminSession = { name: creds.username, loggedInAt: Date.now() };
-          sessionStorage.setItem("friga230_admin_session", JSON.stringify(state.adminSession));
-          if (typeof updateAdminUiBadge === "function") updateAdminUiBadge();
-          const cb = state.pendingAdminCallback;
-          if (typeof closeAdminLoginModal === "function") closeAdminLoginModal();
-          showToast("Přihlášení správce proběhlo úspěšně.", "success");
-          if (typeof cb === "function") cb();
-        } else {
-          showToast("Neplatné jméno nebo heslo správce (výchozí: Admin / friga230admin).", "error");
-        }
-      });
-
-      document.getElementById("tab-kontrola").addEventListener("click", () => switchTab("kontrola"));
-      document.getElementById("tab-kalendar").addEventListener("click", () => switchTab("kalendar"));
-      document.getElementById("tab-checklist").addEventListener("click", () => switchTab("checklist"));
-      document.getElementById("tab-tankovani").addEventListener("click", () => switchTab("tankovani"));
-      document.getElementById("tab-spz").addEventListener("click", () => switchTab("spz"));
-      document.getElementById("tab-archiv").addEventListener("click", () => switchTab("archiv"));
+      document.getElementById("tab-kontrola")?.addEventListener("click", () => switchTab("kontrola"));
+      document.getElementById("tab-kalendar")?.addEventListener("click", () => switchTab("kalendar"));
+      document.getElementById("tab-checklist")?.addEventListener("click", () => switchTab("checklist"));
+      document.getElementById("tab-tankovani")?.addEventListener("click", () => switchTab("tankovani"));
+      document.getElementById("tab-spz")?.addEventListener("click", () => switchTab("spz"));
+      document.getElementById("tab-archiv")?.addEventListener("click", () => switchTab("archiv"));
 
       document.getElementById("btn-quick-open-calendar").addEventListener("click", () => {
         switchTab("kalendar");
@@ -4941,8 +4901,8 @@
         renderCalendarView();
       });
 
-      document.getElementById("cal-search-input").addEventListener("input", renderCalendarView);
-      document.getElementById("cal-status-filter").addEventListener("change", renderCalendarView);
+      document.getElementById("cal-search-input")?.addEventListener("input", renderCalendarView);
+      document.getElementById("cal-status-filter")?.addEventListener("change", renderCalendarView);
       document.getElementById("cal-clear-date-filter").addEventListener("click", () => {
         state.calSelectedDate = "";
         renderCalendarView();
@@ -5014,10 +4974,10 @@
         renderReminders();
       });
 
-      document.getElementById("btn-enable-browser-notif").addEventListener("click", requestBrowserNotifications);
+      document.getElementById("btn-enable-browser-notif")?.addEventListener("click", requestBrowserNotifications);
 
-      document.getElementById("search-spz-kontrola").addEventListener("input", renderKontrolaTab);
-      document.getElementById("filter-hlidani").addEventListener("change", renderKontrolaTab);
+      document.getElementById("search-spz-kontrola")?.addEventListener("input", renderKontrolaTab);
+      document.getElementById("filter-hlidani")?.addEventListener("change", renderKontrolaTab);
 
       document.getElementById("btn-open-add-spz-kontrola").addEventListener("click", () => {
         requireAdminAction("přidat novou SPZ", () => {
@@ -5025,8 +4985,8 @@
         });
       });
 
-      document.getElementById("close-modal-kontrola").addEventListener("click", closeKontrolaModal);
-      document.getElementById("cancel-modal-kontrola").addEventListener("click", closeKontrolaModal);
+      document.getElementById("close-modal-kontrola")?.addEventListener("click", closeKontrolaModal);
+      document.getElementById("cancel-modal-kontrola")?.addEventListener("click", closeKontrolaModal);
 
       document.getElementById("delete-modal-kontrola").addEventListener("click", () => {
         const id = document.getElementById("edit-k-id").value;
@@ -5089,7 +5049,7 @@
         await persistAllState(`Záznam vozidla ${spz} byl uložen.`);
       });
 
-      document.getElementById("close-modal-spz-checklist").addEventListener("click", closeSpzChecklistModal);
+      document.getElementById("close-modal-spz-checklist")?.addEventListener("click", closeSpzChecklistModal);
 
       document.getElementById("btn-print-spz-checklist").addEventListener("click", () => {
         if (!state.inspectedSpz) return;
@@ -5405,8 +5365,8 @@
         await persistAllState(msg);
       });
 
-      document.getElementById("search-spz-tankovani").addEventListener("input", renderTankovaniTab);
-      document.getElementById("filter-tankovani-stav").addEventListener("change", renderTankovaniTab);
+      document.getElementById("search-spz-tankovani")?.addEventListener("input", renderTankovaniTab);
+      document.getElementById("filter-tankovani-stav")?.addEventListener("change", renderTankovaniTab);
 
       document.getElementById("btn-open-add-spz-tankovani").addEventListener("click", () => {
         requireAdminAction("přidat SPZ do tankování", () => {
@@ -5414,8 +5374,8 @@
         });
       });
 
-      document.getElementById("close-modal-tankovani").addEventListener("click", closeTankovaniModal);
-      document.getElementById("cancel-modal-tankovani").addEventListener("click", closeTankovaniModal);
+      document.getElementById("close-modal-tankovani")?.addEventListener("click", closeTankovaniModal);
+      document.getElementById("cancel-modal-tankovani")?.addEventListener("click", closeTankovaniModal);
 
       document.getElementById("delete-modal-tankovani").addEventListener("click", () => {
         const id = document.getElementById("edit-t-id").value;
@@ -5475,7 +5435,7 @@
         await persistAllState(`Kontrola tankování (${spz}) byla uložena (příští kontrola +30 dnů).`);
       });
 
-      document.getElementById("search-master-spz").addEventListener("input", renderSpzTab);
+      document.getElementById("search-master-spz")?.addEventListener("input", renderSpzTab);
       document.getElementById("form-add-master-spz").addEventListener("submit", async (e) => {
         e.preventDefault();
         const raw = document.getElementById("new-master-spz").value;
@@ -5495,16 +5455,16 @@
         });
       });
 
-      document.getElementById("search-archiv-spz").addEventListener("input", renderArchivTab);
+      document.getElementById("search-archiv-spz")?.addEventListener("input", renderArchivTab);
 
-      document.getElementById("cancel-confirm-delete").addEventListener("click", closeConfirmDeleteModal);
+      document.getElementById("cancel-confirm-delete")?.addEventListener("click", closeConfirmDeleteModal);
       document.getElementById("execute-confirm-delete").addEventListener("click", async () => {
         const fn = state.pendingDeleteAction;
         closeConfirmDeleteModal();
         if (typeof fn === "function") await fn();
       });
 
-      document.getElementById("btn-export-csv").addEventListener("click", exportAllCsv);
+      document.getElementById("btn-export-csv")?.addEventListener("click", exportAllCsv);
 
       const resetModal = document.getElementById("modal-confirm-reset");
       document.getElementById("btn-reset-seed").addEventListener("click", () => {
